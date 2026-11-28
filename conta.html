@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080608">
+  <title>Minha Conta | Emma Store</title>
+
+  <style>
+    :root {
+      --bg: #080608;
+      --panel: #120d12;
+      --pink: #ed579e;
+      --pink-light: #ff83bb;
+      --text: #fff;
+      --muted: #aaa0aa;
+      --border: #30202c;
+      --success: #70d69a;
+      --error: #ff7373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #291020 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 0 35px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--pink);
+      font-size: 24px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .crown {
+      width: 27px;
+      height: 27px;
+      color: var(--pink);
+      flex-shrink: 0;
+    }
+
+    main {
+      width: 100%;
+      max-width: 440px;
+      margin: 25px auto 60px;
+    }
+
+    .card {
+      background: rgba(18, 13, 18, .96);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 50px #0008;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin-bottom: 9px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .tabs {
+      display: flex;
+      background: #080608;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      gap: 5px;
+    }
+
+    .tabs button {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 12px 5px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tabs button.active {
+      background: var(--pink);
+      color: #160811;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #eadce5;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      background: #080608;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 2px #ed579e22;
+    }
+
+    .main-button {
+      width: 100%;
+      padding: 15px;
+      background: var(--pink);
+      color: #180a12;
+      border: 0;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .main-button:hover {
+      background: var(--pink-light);
+    }
+
+    .main-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      color: var(--pink-light);
+      font-size: 13px;
+      text-decoration: none;
+      margin: 0 0 15px;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      margin-bottom: 17px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.success {
+      display: block;
+      color: var(--success);
+      background: #70d69a14;
+      border: 1px solid #70d69a44;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--error);
+      background: #ff737314;
+      border: 1px solid #ff737344;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: var(--pink-light);
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .account-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #ed579e22;
+      border: 2px solid var(--pink);
+      display: grid;
+      place-items: center;
+      color: var(--pink);
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+
+    .account-box {
+      padding: 17px;
+      background: #080608;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .account-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .account-box strong {
+      overflow-wrap: anywhere;
+    }
+
+    .secondary-button {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--pink);
+      background: transparent;
+      color: var(--pink-light);
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: #716571;
+      font-size: 12px;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <svg class="crown" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M3 18.5 1.7 7.4a1 1 0 0 1 1.7-.8l4.2 3.7 3.4-6.2a1 1 0 0 1 1.8 0l3.4 6.2 4.2-3.7a1 1 0 0 1 1.7.8L21 18.5H3Zm1.2 2h15.6a.8.8 0 1 1 0 1.6H4.2a.8.8 0 1 1 0-1.6Z"/>
+    </svg>
+    EMMA STORE
+  </a>
+</header>
+
+<main>
+  <section class="card">
+
+    <div id="authArea">
+      <h1 id="pageTitle">Bem-vinda de volta!</h1>
+      <p class="subtitle" id="pageSubtitle">
+        Entre na sua conta para acessar seus produtos.
+      </p>
+
+      <div class="tabs" id="tabs">
+        <button type="button" id="loginTab" class="active">Entrar</button>
+        <button type="button" id="registerTab">Criar conta</button>
+      </div>
+
+      <div id="message" class="message"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">E-mail</label>
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="seuemail@email.com">
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Senha</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Sua senha">
+        </div>
+
+        <a href="#" class="forgot" id="forgotLink">Esqueci minha senha</a>
+
+        <button class="main-button" type="submit">ENTRAR NA CONTA</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label for="registerName">Nome completo</label>
+          <input id="registerName" type="text" required autocomplete="name" placeholder="Seu nome">
+        </div>
+
+        <div class="field">
+          <label for="registerEmail">E-mail</label>
+          <input id="registerEmail" type="email" required autocomplete="email" placeholder="seuemail@email.com">
+        </div>
+
+        <div class="field">
+          <label for="registerPassword">Senha</label>
+          <input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirmar senha</label>
+          <input id="confirmPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Digite a senha novamente">
+        </div>
+
+        <button class="main-button" type="submit">CRIAR MINHA CONTA</button>
+      </form>
+
+      <form id="recoveryForm" class="hidden">
+        <div class="field">
+          <label for="recoveryEmail">E-mail cadastrado</label>
+          <input id="recoveryEmail" type="email" required placeholder="seuemail@email.com">
+        </div>
+
+        <button class="main-button" type="submit">ENVIAR LINK DE RECUPERAÇÃO</button>
+        <a class="back-link" href="#" id="backToLogin">Voltar para o login</a>
+      </form>
+
+      <form id="newPasswordForm" class="hidden">
+        <div class="field">
+          <label for="newPassword">Nova senha</label>
+          <input id="newPassword" type="password" required minlength="6" placeholder="Nova senha">
+        </div>
+
+        <div class="field">
+          <label for="newPasswordConfirm">Confirmar nova senha</label>
+          <input id="newPasswordConfirm" type="password" required minlength="6" placeholder="Repita a nova senha">
+        </div>
+
+        <button class="main-button" type="submit">SALVAR NOVA SENHA</button>
+      </form>
+    </div>
+
+    <div id="accountArea" class="hidden">
+      <div class="account-header">
+        <div class="avatar" id="avatarLetter">E</div>
+        <h1>Minha conta</h1>
+        <p class="subtitle">Bem-vinda à Emma Store!</p>
+      </div>
+
+      <div class="account-box">
+        <small>Nome</small>
+        <strong id="accountName">Carregando...</strong>
+      </div>
+
+      <div class="account-box">
+        <small>E-mail</small>
+        <strong id="accountEmail">Carregando...</strong>
+      </div>
+
+      <div class="account-box">
+        <small>Meus cursos</small>
+        <strong>Seus acessos aparecerão aqui quando as compras forem conectadas.</strong>
+      </div>
+
+      <button class="secondary-button" id="logoutButton" type="button">
+        SAIR DA CONTA
+      </button>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2026 Emma Store — Todos os direitos reservados.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://nztwxrodmfloihhfppwq.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_8gF5Xn3quW3jnr7peGjVCQ_ONyTHymP";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const $ = (id) => document.getElementById(id);
+
+  const authArea = $("authArea");
+  const accountArea = $("accountArea");
+  const message = $("message");
+
+  const loginForm = $("loginForm");
+  const registerForm = $("registerForm");
+  const recoveryForm = $("recoveryForm");
+  const newPasswordForm = $("newPasswordForm");
+
+  function showMessage(text, type = "success") {
+    message.textContent = text;
+    message.className = "message " + type;
+  }
+
+  function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+  }
+
+  function showForm(form) {
+    [loginForm, registerForm, recoveryForm, newPasswordForm]
+      .forEach(item => item.classList.add("hidden"));
+
+    form.classList.remove("hidden");
+    clearMessage();
+  }
+
+  function setLoading(button, loading, text) {
+    if (loading) {
+      button.dataset.original = button.textContent;
+      button.disabled = true;
+      button.textContent = "AGUARDE...";
+    } else {
+      button.disabled = false;
+      button.textContent = button.dataset.original || text;
+    }
+  }
+
+  function switchTab(tab) {
+    $("tabs").classList.remove("hidden");
+    $("loginTab").classList.toggle("active", tab === "login");
+    $("registerTab").classList.toggle("active", tab === "register");
+
+    if (tab === "login") {
+      $("pageTitle").textContent = "Bem-vinda de volta!";
+      $("pageSubtitle").textContent = "Entre na sua conta para acessar seus produtos.";
+      showForm(loginForm);
+    } else {
+      $("pageTitle").textContent = "Crie sua conta";
+      $("pageSubtitle").textContent = "Cadastre-se para fazer parte da Emma Store.";
+      showForm(registerForm);
+    }
+  }
+
+  $("loginTab").addEventListener("click", () => switchTab("login"));
+  $("registerTab").addEventListener("click", () => switchTab("register"));
+
+  $("forgotLink").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("tabs").classList.add("hidden");
+    $("pageTitle").textContent = "Recuperar senha";
+    $("pageSubtitle").textContent = "Vamos enviar um link para seu e-mail.";
+    showForm(recoveryForm);
+  });
+
+  $("backToLogin").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("tabs").classList.remove("hidden");
+    switchTab("login");
+  });
+
+  function getRedirectURL() {
+    return window.location.origin + window.location.pathname;
+  }
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage();
+
+    const button = loginForm.querySelector("button");
+    setLoading(button, true);
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+
+    setLoading(button, false);
+
+    if (error) {
+      showMessage("Não foi possível entrar. Confira seu e-mail e sua senha.", "error");
+      return;
+    }
+
+    await loadAccount();
+  });
+
+  registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage();
+
+    const name = $("registerName").value.trim();
+    const email = $("registerEmail").value.trim();
+    const password = $("registerPassword").value;
+    const confirmation = $("confirmPassword").value;
+
+    if (password !== confirmation) {
+      showMessage("As senhas não são iguais.", "error");
+      return;
+    }
+
+    const button = registerForm.querySelector("button");
+    setLoading(button, true);
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name
+        },
+        emailRedirectTo: getRedirectURL()
+      }
+    });
+
+    setLoading(button, false);
+
+    if (error) {
+      showMessage(error.message, "error");
+      return;
+    }
+
+    if (data.session) {
+      await loadAccount();
+    } else {
+      showMessage(
+        "Conta criada! Confira seu e-mail para confirmar o cadastro antes de entrar."
+      );
+    }
+  });
+
+  recoveryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage();
+
+    const button = recoveryForm.querySelector("button");
+    setLoading(button, true);
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+      $("recoveryEmail").value.trim(),
+      {
+        redirectTo: getRedirectURL()
+      }
+    );
+
+    setLoading(button, false);
+
+    if (error) {
+      showMessage(error.message, "error");
+      return;
+    }
+
+    showMessage("Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha.");
+  });
+
+  newPasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage();
+
+    const password = $("newPassword").value;
+    const confirmation = $("newPasswordConfirm").value;
+
+    if (password !== confirmation) {
+      showMessage("As senhas não são iguais.", "error");
+      return;
+    }
+
+    const button = newPasswordForm.querySelector("button");
+    setLoading(button, true);
+
+    const { error } = await supabaseClient.auth.updateUser({
+      password
+    });
+
+    setLoading(button, false);
+
+    if (error) {
+      showMessage(error.message, "error");
+      return;
+    }
+
+    showMessage("Senha atualizada com sucesso! Você já pode usar sua nova senha.");
+    setTimeout(() => {
+      window.location.hash = "";
+      switchTab("login");
+    }, 1800);
+  });
+
+  async function loadAccount() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      return;
+    }
+
+    const user = data.user;
+    const name = user.user_metadata?.full_name || "Cliente Emma Store";
+
+    authArea.classList.add("hidden");
+    accountArea.classList.remove("hidden");
+
+    $("accountName").textContent = name;
+    $("accountEmail").textContent = user.email || "";
+    $("avatarLetter").textContent = name.charAt(0).toUpperCase();
+  }
+
+  $("logoutButton").addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      showMessage("Não foi possível sair da conta. Tente novamente.", "error");
+      return;
+    }
+
+    accountArea.classList.add("hidden");
+    authArea.classList.remove("hidden");
+    $("tabs").classList.remove("hidden");
+    switchTab("login");
+  });
+
+  async function initializePage() {
+    const hash = window.location.hash;
+
+    if (hash.includes("type=recovery")) {
+      $("pageTitle").textContent = "Nova senha";
+      $("pageSubtitle").textContent = "Escolha uma nova senha para sua conta.";
+      $("tabs").classList.add("hidden");
+      showForm(newPasswordForm);
+      return;
+    }
+
+    const { data } = await supabaseClient.auth.getSession();
+
+    if (data.session) {
+      await loadAccount();
+    }
+  }
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      $("tabs").classList.add("hidden");
+      $("pageTitle").textContent = "Nova senha";
+      $("pageSubtitle").textContent = "Escolha uma nova senha para sua conta.";
+      showForm(newPasswordForm);
+    }
+  });
+
+  initializePage();
+</script>
+
+</body>
+</html>
