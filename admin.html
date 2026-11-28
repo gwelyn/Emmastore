@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administração | Emma Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#080609;--card:#141016;--pink:#ed3f9f;--pink2:#f47dbb;--border:#382431;--muted:#aaa2aa;--white:#fff;--green:#51cf91;--red:#ff647c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{min-height:85px;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:800}
+.logo svg{width:29px;height:29px;flex-shrink:0}
+.logo span{color:var(--pink);font-style:italic}
+.admin-label{color:var(--pink2);font-size:11px;border:1px solid var(--border);padding:9px 13px;border-radius:30px}
+#loginScreen{max-width:440px;margin:8vh auto;padding:0 18px}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:25px}
+.login-card h1{font-size:25px;margin-bottom:8px}
+.login-card p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:22px}
+.layout{display:flex;min-height:calc(100vh - 85px)}
+.sidebar{width:235px;padding:25px 15px;border-right:1px solid var(--border);flex-shrink:0}
+.sidebar-title{color:#827580;font-size:10px;letter-spacing:2px;margin:15px 12px}
+.nav-button{width:100%;background:none;border:1px solid transparent;color:#b9aeb8;padding:14px;text-align:left;border-radius:10px;margin-bottom:6px;font-size:14px}
+.nav-button:hover,.nav-button.active{background:#211421;color:var(--pink2);border-color:var(--border)}
+.content{flex:1;min-width:0;padding:30px;max-width:1250px}
+.page{display:none}.page.active{display:block}
+.heading{margin-bottom:25px}.heading h1{font-size:29px;margin-bottom:9px}
+.heading p{color:var(--muted);font-size:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px}
+.stat-label{color:var(--muted);font-size:12px}.stat-number{font-size:27px;font-weight:bold;margin-top:13px}.stat-number.pink{color:var(--pink)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px}
+.panel h2{font-size:18px;margin-bottom:17px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:#d4c8d2}
+.field input,.field select{width:100%;background:#0c090d;border:1px solid var(--border);color:white;padding:14px;border-radius:9px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--pink)}
+select option{background:#151015}
+.primary{background:var(--pink);color:#160914;border:0;border-radius:9px;padding:13px 18px;font-weight:bold}
+.primary:hover{background:#ff75bb}
+.secondary{background:#211421;color:var(--pink2);border:1px solid var(--border);border-radius:9px;padding:10px 13px}
+.danger{background:#35151f;color:#ff8496;border:1px solid #63303d;border-radius:8px;padding:9px 12px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th{text-align:left;color:#a99aa8;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:14px 12px;border-bottom:1px solid var(--border)}
+td{padding:15px 12px;font-size:13px;border-bottom:1px solid #292029;color:#e5dce4;vertical-align:middle}
+.status{display:inline-block;padding:6px 9px;border-radius:30px;font-size:11px;background:#222}
+.status.available,.status.active,.status.published{color:var(--green);background:#123024}
+.status.used,.status.activated{color:#e9c879;background:#342a15}
+.status.revoked{color:var(--red);background:#35151f}
+.status.expired,.status.draft{color:#aaa;background:#292329}
+.token-code{color:var(--pink2);font-family:monospace;font-size:12px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
+.course-item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid var(--border)}
+.course-item:last-child{border-bottom:0}
+.course-item strong{font-size:14px}.course-item small{display:block;color:var(--muted);margin-top:6px}
+.token-result{display:none;background:#211421;border:1px solid var(--pink);border-radius:12px;padding:18px;margin-top:18px}
+.token-result h3{color:var(--pink2);margin-bottom:10px;font-size:15px}
+.generated-list{max-height:220px;overflow:auto;font-family:monospace;font-size:12px;line-height:2;color:white;margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{background:#17121a;border:1px solid var(--border);border-radius:12px;padding:15px;color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:20px}
+.notice strong{color:var(--pink2)}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.top-actions{display:flex;align-items:center;gap:12px}
+#userEmail{color:var(--muted);font-size:12px}
+#appMessage{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:none;max-width:calc(100% - 30px);background:#211421;border:1px solid var(--pink);color:white;padding:13px 17px;border-radius:10px;font-size:13px;box-shadow:0 8px 30px #0008}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:180px}.content{padding:20px}}
+@media(max-width:600px){header{min-height:75px;padding:12px 16px}.logo{font-size:21px}.admin-label{font-size:9px;padding:8px}.layout{display:block}.sidebar{width:100%;padding:10px;border-right:0;border-bottom:1px solid var(--border);display:flex;gap:6px;overflow-x:auto}.sidebar-title{display:none}.nav-button{width:auto;white-space:nowrap;padding:11px;font-size:12px;margin:0}.content{padding:19px 14px}.heading h1{font-size:25px}.stats{gap:9px}.stat{padding:14px}.stat-number{font-size:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}.top-actions{gap:6px;flex-direction:column;align-items:flex-end}#userEmail{max-width:135px;overflow:hidden;text-overflow:ellipsis}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12 L12 20 L19 5 L26 20 L35 12 L31 33 L9 33 Z" fill="#ed3f9f" stroke="#ed3f9f" stroke-width="2" stroke-linejoin="round"/></svg>
+    Emma <span>Store</span>
+  </div>
+  <div class="top-actions">
+    <div class="admin-label">PAINEL ADMINISTRATIVO</div>
+    <span id="userEmail"></span>
+    <button id="logoutBtn" class="secondary" style="display:none">Sair</button>
+  </div>
+</header>
+
+<section id="loginScreen">
+  <div class="login-card">
+    <h1>Acesso administrativo</h1>
+    <p>Entre com o e-mail e a senha da sua conta administradora da Emma Store.</p>
+    <form id="loginForm">
+      <div class="form-grid">
+        <div class="field full"><label>E-mail</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div>
+        <div class="field full"><label>Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></div>
+        <div class="field full"><button class="primary" id="loginBtn" type="submit">Entrar no painel</button></div>
+      </div>
+    </form>
+    <div class="notice" style="margin:18px 0 0">Somente contas com permissão <strong>admin</strong> conseguem acessar este painel.</div>
+  </div>
+</section>
+
+<div class="layout" id="adminLayout" style="display:none">
+<aside class="sidebar">
+  <div class="sidebar-title">GERENCIAMENTO</div>
+  <button class="nav-button active" data-page="dashboard">◈ Dashboard</button>
+  <button class="nav-button" data-page="courses">▣ Cursos</button>
+  <button class="nav-button" data-page="tokens">♢ Gerador de tokens</button>
+  <button class="nav-button" data-page="history">◷ Histórico</button>
+  <div class="sidebar-title">LOJA</div>
+  <button class="nav-button" onclick="location.href='index.html'">↗ Ver loja</button>
+</aside>
+
+<div class="content">
+<section class="page active" id="dashboard">
+  <div class="heading"><h1>Dashboard</h1><p>Bem-vindo ao painel de gerenciamento da Emma Store.</p></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Cursos cadastrados</div><div class="stat-number pink" id="statCourses">0</div></div>
+    <div class="stat"><div class="stat-label">Tokens gerados</div><div class="stat-number" id="statTokens">0</div></div>
+    <div class="stat"><div class="stat-label">Tokens disponíveis</div><div class="stat-number" id="statAvailable">0</div></div>
+    <div class="stat"><div class="stat-label">Tokens ativados</div><div class="stat-number" id="statUsed">0</div></div>
+  </div>
+  <div class="panel"><h2>Atividades recentes</h2><div id="recentActivities"></div></div>
+  <div class="notice"><strong>Emma Store Admin</strong><br>Conectado ao Supabase. Cursos, tokens e registros são carregados do banco de dados.</div>
+</section>
+
+<section class="page" id="courses">
+  <div class="heading"><h1>Gerenciar cursos</h1><p>Cadastre, publique e organize os cursos da sua loja.</p></div>
+  <div class="panel">
+    <h2>Cadastrar novo curso</h2>
+    <form id="courseForm"><div class="form-grid">
+      <div class="field"><label>Nome do curso</label><input id="newCourseName" required placeholder="Ex: Excel Completo"></div>
+      <div class="field"><label>Categoria</label><select id="newCourseCategory" required><option>Programação</option><option>Design</option><option>Negócios</option><option>Produtividade</option><option>Outros</option></select></div>
+      <div class="field full"><label>Descrição</label><input id="newCourseDescription" required placeholder="Descrição do curso"></div>
+      <div class="field full"><button class="primary" id="addCourseBtn" type="submit">+ Cadastrar curso</button></div>
+    </div></form>
+  </div>
+  <div class="panel"><h2>Cursos cadastrados</h2><div id="courseList"></div></div>
+</section>
+
+<section class="page" id="tokens">
+  <div class="heading"><h1>Gerador de tokens</h1><p>Gere códigos de acesso vinculados a cursos e períodos de validade.</p></div>
+  <div class="panel">
+    <h2>Configurar geração</h2>
+    <form id="tokenForm"><div class="form-grid">
+      <div class="field full"><label>Curso</label><select id="tokenCourse" required></select></div>
+      <div class="field"><label>Validade</label><select id="tokenDuration"><option value="7">Semanal — 7 dias</option><option value="30">Mensal — 30 dias</option><option value="90">Trimestral — 90 dias</option><option value="lifetime">Vitalício</option></select></div>
+      <div class="field"><label>Quantidade de tokens</label><input id="tokenQuantity" type="number" min="1" max="100" value="1" required></div>
+      <div class="field full"><label>Preço de cada token (R$)</label><input id="tokenPrice" type="number" min="0" step="0.01" placeholder="Ex: 29.90" required></div>
+      <div class="field full"><button class="primary" id="generateBtn" type="submit">♢ Gerar tokens</button></div>
+    </div></form>
+    <div class="token-result" id="tokenResult">
+      <h3>Tokens gerados — copie agora!</h3>
+      <div class="generated-list" id="generatedList"></div>
+      <button class="secondary" id="copyGeneratedBtn" type="button">Copiar todos os códigos</button>
+      <p style="color:var(--muted);font-size:11px;line-height:1.5;margin-top:10px">Por segurança, os códigos completos são exibidos somente nesta tela, imediatamente após a geração. O banco guarda apenas os hashes.</p>
+    </div>
+  </div>
+  <div class="panel"><h2>Tokens cadastrados</h2><div class="table-wrap"><table><thead><tr><th>Código</th><th>Curso</th><th>Validade</th><th>Status</th><th>Expira em</th><th>Ações</th></tr></thead><tbody id="tokenTable"></tbody></table></div></div>
+</section>
+
+<section class="page" id="history">
+  <div class="heading"><h1>Histórico</h1><p>Acompanhe as movimentações dos tokens e cursos da Emma Store.</p></div>
+  <div class="panel"><h2>Registro de atividades</h2><div class="table-wrap"><table><thead><tr><th>Data</th><th>Atividade</th><th>Token</th><th>Detalhes</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+</section>
+</div>
+</div>
+<div id="appMessage" role="status"></div>
+
+<script>
+const SUPABASE_URL = "https://nztwxrodmfloihhfppwq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8gF5Xn3quW3jnr7peGjVCQ_ONyTHymP";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser = null;
+let courses = [];
+let tokens = [];
+let activities = [];
+let lastGenerated = [];
+
+const $ = id => document.getElementById(id);
+function notify(message) {
+  const box = $("appMessage");
+  box.textContent = message;
+  box.style.display = "block";
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => box.style.display = "none", 4200);
+}
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function dateText(value) {
+  return value ? new Date(value).toLocaleString("pt-BR") : "—";
+}
+function durationText(days) {
+  return days == null ? "Vitalício" : `${days} dias`;
+}
+function slugify(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+function tokenStatus(token) {
+  if (token.status === "revoked") return "revoked";
+  if (token.status === "activated" && token.expires_at && new Date(token.expires_at) < new Date()) return "expired";
+  return token.status;
+}
+function statusLabel(status) {
+  return ({available:"Disponível",activated:"Ativado",revoked:"Revogado",expired:"Expirado",published:"Publicado",draft:"Rascunho"})[status] || status;
+}
+function showLogin() {
+  $("loginScreen").style.display = "block";
+  $("adminLayout").style.display = "none";
+  $("logoutBtn").style.display = "none";
+  $("userEmail").textContent = "";
+}
+function showAdmin() {
+  $("loginScreen").style.display = "none";
+  $("adminLayout").style.display = "flex";
+  $("logoutBtn").style.display = "inline-block";
+  $("userEmail").textContent = currentUser.email || "";
+}
+async function requireAdmin(user) {
+  const {data,error} = await client.from("profiles").select("role").eq("id",user.id).single();
+  if (error || data?.role !== "admin") {
+    await client.auth.signOut();
+    throw new Error("Esta conta não possui permissão de administradora.");
+  }
+}
+async function login(email,password) {
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Entrando...";
+  try {
+    const {data,error} = await client.auth.signInWithPassword({email,password});
+    if (error) throw error;
+    await requireAdmin(data.user);
+    currentUser = data.user;
+    showAdmin();
+    await loadAll();
+    notify("Acesso administrativo autorizado.");
+  } catch(error) {
+    showLogin();
+    notify(error.message || "Não foi possível entrar.");
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Entrar no painel";
+  }
+}
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  await login($("loginEmail").value.trim(),$("loginPassword").value);
+});
+$("logoutBtn").addEventListener("click", async () => {
+  await client.auth.signOut();
+  currentUser = null;
+  courses = []; tokens = []; activities = [];
+  showLogin();
+  notify("Sessão encerrada.");
+});
+client.auth.onAuthStateChange(async (event,session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    showLogin();
+  }
+});
+async function loadAll() {
+  const [c,t,a] = await Promise.all([
+    client.from("courses").select("id,slug,title,description,category,price_cents,published,sort_order,created_at").order("sort_order").order("created_at"),
+    client.from("access_tokens").select("id,course_id,duration_days,price_cents,status,activated_at,expires_at,created_at").order("created_at",{ascending:false}),
+    client.from("course_activity_logs").select("id,actor_id,course_id,token_id,action,details,created_at").order("created_at",{ascending:false}).limit(100)
+  ]);
+  if (c.error) throw c.error;
+  if (t.error) throw t.error;
+  if (a.error) throw a.error;
+  courses = c.data || [];
+  tokens = t.data || [];
+  activities = a.data || [];
+  renderAll();
+}
+function renderAll() {
+  renderStats(); renderCourses(); renderCourseOptions(); renderTokens(); renderHistory(); renderRecent();
+}
+function renderStats() {
+  $("statCourses").textContent = courses.length;
+  $("statTokens").textContent = tokens.length;
+  $("statAvailable").textContent = tokens.filter(t => tokenStatus(t)==="available").length;
+  $("statUsed").textContent = tokens.filter(t => t.status==="activated").length;
+}
+function renderCourses() {
+  const el = $("courseList");
+  if (!courses.length) { el.innerHTML = '<div class="empty">Nenhum curso cadastrado.</div>'; return; }
+  el.innerHTML = courses.map(c => `
+    <div class="course-item">
+      <div><strong>${esc(c.title)}</strong><small>${esc(c.category || "Outros")} · ${esc(c.slug)}</small><small>${esc(c.description)}</small></div>
+      <div class="actions"><span class="status ${c.published?"published":"draft"}">${c.published?"Publicado":"Rascunho"}</span>
+      <button class="secondary" onclick="togglePublish('${c.id}',${!c.published})">${c.published?"Despublicar":"Publicar"}</button>
+      <button class="danger" onclick="removeCourse('${c.id}')">Excluir</button></div>
+    </div>`).join("");
+}
+function renderCourseOptions() {
+  const select = $("tokenCourse");
+  const previous = select.value;
+  select.innerHTML = courses.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join("");
+  if (courses.some(c=>c.id===previous)) select.value = previous;
+  if (!courses.length) select.innerHTML = '<option value="">Cadastre um curso primeiro</option>';
+}
+function renderTokens() {
+  const body = $("tokenTable");
+  if (!tokens.length) { body.innerHTML = '<tr><td colspan="6" class="empty">Nenhum token gerado.</td></tr>'; return; }
+  body.innerHTML = tokens.map(t => {
+    const course = courses.find(c=>c.id===t.course_id);
+    const status = tokenStatus(t);
+    let actions = "";
+    if (t.status==="available") actions = `<button class="danger" onclick="revokeToken('${t.id}')">Revogar</button>`;
+    if (t.status==="activated" && t.duration_days != null) actions = `<button class="secondary" onclick="renewToken('${t.id}')">Renovar</button>`;
+    return `<tr>
+      <td><span class="token-code">EMMA-••••-••••</span><small style="display:block;color:var(--muted);margin-top:5px">Código protegido</small></td>
+      <td>${esc(course?.title || "Curso removido")}</td>
+      <td>${durationText(t.duration_days)}</td>
+      <td><span class="status ${status}">${statusLabel(status)}</span></td>
+      <td>${dateText(t.expires_at)}</td>
+      <td><div class="actions">${actions || "—"}</div></td>
+    </tr>`;
+  }).join("");
+}
+function renderHistory() {
+  const body = $("historyTable");
+  if (!activities.length) { body.innerHTML = '<tr><td colspan="4" class="empty">Nenhuma atividade registrada.</td></tr>'; return; }
+  body.innerHTML = activities.map(a => {
+    const details = a.details && typeof a.details==="object" ? JSON.stringify(a.details) : String(a.details || "");
+    return `<tr><td>${dateText(a.created_at)}</td><td>${esc(a.action)}</td><td><span class="token-code">${a.token_id ? "Token #"+esc(a.token_id.slice(0,8)) : "—"}</span></td><td>${esc(details)}</td></tr>`;
+  }).join("");
+}
+function renderRecent() {
+  const el = $("recentActivities");
+  if (!activities.length) { el.innerHTML = '<div class="empty">Suas atividades aparecerão aqui.</div>'; return; }
+  el.innerHTML = activities.slice(0,5).map(a => `<div class="course-item"><div><strong>${esc(a.action)}</strong><small>${esc(JSON.stringify(a.details || {}))}</small></div><small>${dateText(a.created_at)}</small></div>`).join("");
+}
+document.querySelectorAll(".nav-button[data-page]").forEach(button => button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-button[data-page]").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.page).classList.add("active");
+}));
+async function logActivity(action,courseId=null,tokenId=null,details={}) {
+  const {error} = await client.from("course_activity_logs").insert({actor_id:currentUser.id,course_id:courseId,token_id:tokenId,action,details});
+  if (error) throw error;
+}
+$("courseForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const title = $("newCourseName").value.trim();
+  const category = $("newCourseCategory").value;
+  const description = $("newCourseDescription").value.trim();
+  const slug = slugify(title);
+  if (!slug) return notify("Informe um nome válido para o curso.");
+  $("addCourseBtn").disabled = true;
+  try {
+    const {data,error} = await client.from("courses").insert({title,slug,category,description,price_cents:0,published:false,sort_order:courses.length+1}).select("id").single();
+    if (error) throw error;
+    await logActivity("Curso cadastrado",data.id,null,{title,category});
+    e.target.reset();
+    await loadAll();
+    notify("Curso cadastrado no Supabase!");
+  } catch(error) { notify(error.message || "Erro ao cadastrar curso."); }
+  finally { $("addCourseBtn").disabled = false; }
+});
+async function togglePublish(id,published) {
+  try {
+    const course = courses.find(c=>c.id===id);
+    const {error} = await client.from("courses").update({published}).eq("id",id);
+    if (error) throw error;
+    await logActivity(published?"Curso publicado":"Curso despublicado",id,null,{title:course?.title});
+    await loadAll(); notify(published?"Curso publicado.":"Curso despublicado.");
+  } catch(error) { notify(error.message || "Não foi possível atualizar o curso."); }
+}
+async function removeCourse(id) {
+  const course = courses.find(c=>c.id===id);
+  if (!course) return;
+  const hasTokens = tokens.some(t=>t.course_id===id);
+  if (hasTokens) return notify("Este curso possui tokens associados. Não é possível excluí-lo.");
+  if (!confirm(`Excluir o curso "${course.title}"? Esta ação não pode ser desfeita.`)) return;
+  try {
+    const {error} = await client.from("courses").delete().eq("id",id);
+    if (error) throw error;
+    await logActivity("Curso excluído",null,null,{title:course.title});
+    await loadAll(); notify("Curso excluído.");
+  } catch(error) { notify(error.message || "Não foi possível excluir. Verifique se há módulos ou aulas vinculados."); }
+}
+$("tokenForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const course_id = $("tokenCourse").value;
+  const durationValue = $("tokenDuration").value;
+  const quantity = Number($("tokenQuantity").value);
+  const price = Number($("tokenPrice").value);
+  if (!course_id) return notify("Cadastre ou selecione um curso.");
+  if (!Number.isInteger(quantity)||quantity<1||quantity>100||!Number.isFinite(price)||price<0) return notify("Confira a quantidade e o preço.");
+  $("generateBtn").disabled = true; $("generateBtn").textContent = "Gerando...";
+  try {
+    const {data,error} = await client.functions.invoke("generate-course-tokens",{body:{
+      course_id,
+      duration_days:durationValue==="lifetime"?null:Number(durationValue),
+      quantity,
+      price_cents:Math.round(price*100)
+    }});
+    if (error) throw error;
+    if (!data?.success || !Array.isArray(data.tokens)) throw new Error(data?.error || "Falha ao gerar tokens.");
+    lastGenerated = data.tokens;
+    $("generatedList").textContent = lastGenerated.join("\n");
+    $("tokenResult").style.display = "block";
+    await loadAll();
+    notify(`${data.quantity} token(s) gerado(s). Copie os códigos agora!`);
+  } catch(error) { notify(error.message || "Não foi possível gerar tokens."); }
+  finally { $("generateBtn").disabled = false; $("generateBtn").textContent = "♢ Gerar tokens"; }
+});
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notify("Copiado!");
+  } catch {
+    const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand("copy"); ta.remove(); notify(ok?"Copiado!":"Não foi possível copiar automaticamente.");
+  }
+}
+$("copyGeneratedBtn").addEventListener("click",()=>{if(lastGenerated.length)copyText(lastGenerated.join("\n"));});
+async function revokeToken(id) {
+  const token=tokens.find(t=>t.id===id);
+  if (!token || token.status!=="available") return;
+  if (!confirm("Deseja revogar este token?")) return;
+  try {
+    const {error}=await client.from("access_tokens").update({status:"revoked"}).eq("id",id).eq("status","available");
+    if(error) throw error;
+    await logActivity("Token revogado",token.course_id,id,{});
+    await loadAll(); notify("Token revogado.");
+  } catch(error) { notify(error.message || "Não foi possível revogar o token."); }
+}
+async function renewToken(id) {
+  const token=tokens.find(t=>t.id===id);
+  if(!token || token.status!=="activated" || token.duration_days==null) return;
+  if(!confirm(`Renovar este acesso por mais ${token.duration_days} dias?`)) return;
+  try {
+    const {data:access,error:accessError}=await client.from("course_access").select("id,expires_at,status").eq("token_id",id).maybeSingle();
+    if(accessError) throw accessError;
+    if(!access) throw new Error("Não foi encontrado um acesso associado a este token.");
+    const now=new Date();
+    const oldExpiry=access.expires_at?new Date(access.expires_at):null;
+    const base=oldExpiry && oldExpiry>now?oldExpiry:now;
+    base.setDate(base.getDate()+token.duration_days);
+    const newExpiry=base.toISOString();
+    const {error:updateAccessError}=await client.from("course_access").update({expires_at:newExpiry,status:"active"}).eq("id",access.id);
+    if(updateAccessError) throw updateAccessError;
+    const {error:updateTokenError}=await client.from("access_tokens").update({expires_at:newExpiry}).eq("id",id);
+    if(updateTokenError) throw updateTokenError;
+    await logActivity("Acesso renovado",token.course_id,id,{new_expires_at:newExpiry,added_days:token.duration_days});
+    await loadAll(); notify("Acesso renovado com sucesso.");
+  } catch(error) { notify(error.message || "Não foi possível renovar o acesso."); }
+}
+async function init() {
+  try {
+    const {data:{session}}=await client.auth.getSession();
+    if (!session) return showLogin();
+    await requireAdmin(session.user);
+    currentUser=session.user;
+    showAdmin();
+    await loadAll();
+  } catch(error) {
+    await client.auth.signOut();
+    showLogin();
+    notify(error.message || "Faça login novamente.");
+  }
+}
+init();
+</script>
+</body>
+</html>
