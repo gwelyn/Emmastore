@@ -750,8 +750,17 @@ footer {
           aria-label="Abrir menu">
     ☰
   </button>
-</header>
+<header>
+  <a href="#inicio" class="logo">
+    <svg><use href="#bag-logo"/></svg>
+    Emma <span>Store</span>
+  </a>
 
+  <button class="menu-button"
+          onclick="toggleMenu()"
+          aria-label="Abrir menu">
+    ☰
+  </button>
 
   <nav id="navigation">
     <a href="#inicio" class="active">⌂ Início</a>
@@ -762,11 +771,16 @@ footer {
     <a href="#produtos">Produtos</a>
     <a href="#ofertas">Ofertas</a>
     <a href="conta.html">♙ Minha Conta</a>
-</nav>
+  </nav>
 
   <div class="header-actions">
-    <a href="#pesquisa"><svg><use href="#search"/></svg></a>
-    <a href="conta.html"><svg><use href="#user"/></svg></a>
+    <a href="#pesquisa">
+      <svg><use href="#search"/></svg>
+    </a>
+
+    <a href="conta.html">
+      <svg><use href="#user"/></svg>
+    </a>
   </div>
 </header>
 
