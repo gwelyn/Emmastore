@@ -776,14 +776,37 @@ footer {
 <div class="layout">
 
 <aside>
-  <div class="panel welcome">
-    <svg class="welcome-logo"><use href="#bag-logo"/></svg>
-    <h3>Bem-vinda à Emma Store!</h3>
-    <p>Entre na sua conta para aproveitar nossa loja.</p>
-    <a href="conta.html" class="btn" style="width:100%;margin-top:16px">
-      <svg><use href="#user"/></svg> Entrar / Registrar
-    </a>
+<div class="panel welcome">
+  <svg class="welcome-logo"><use href="#bag-logo"/></svg>
 
+  <h3 id="welcomeTitle">Bem-vinda à Emma Store!</h3>
+
+  <p id="welcomeText">
+    Entre na sua conta para aproveitar nossa loja.
+  </p>
+
+  <a
+    href="conta.html"
+    id="welcomeButton"
+    class="btn"
+    style="width:100%;margin-top:16px"
+  >
+    <svg><use href="#user"/></svg>
+    <span id="welcomeButtonText">Entrar / Registrar</span>
+  </a>
+
+  <div class="side-title">Navegação</div>
+
+  <a class="side-link active" href="#inicio"><svg><use href="#home"/></svg> Início</a>
+  <a class="side-link" href="cursos.html"><svg><use href="#book"/></svg> Cursos</a>
+  <a class="side-link" href="#metodos"><svg><use href="#layers"/></svg> Métodos</a>
+  <a class="side-link" href="#geradores"><svg><use href="#zap"/></svg> Geradores</a>
+  <a class="side-link" href="#bots"><svg><use href="#bot"/></svg> Bots</a>
+  <a class="side-link" href="#produtos"><svg><use href="#box"/></svg> Produtos</a>
+  <a class="side-link" href="#ofertas"><svg><use href="#tag"/></svg> Ofertas</a>
+  <a class="side-link" href="#suporte"><svg><use href="#headset"/></svg> Suporte</a>
+  <a class="side-link" href="conta.html"><svg><use href="#user"/></svg> Minha conta</a>
+</div>
     <div class="side-title">Navegação</div>
 
     <a class="side-link active" href="#inicio"><svg><use href="#home"/></svg> Início</a>
@@ -938,7 +961,19 @@ footer {
   © 2026 Emma Store. Todos os direitos reservados.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://nztwxrodmfloihhfppwq.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_8gF5Xn3quW3jnr7peGjVCQ_ONyTHymP";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 function toggleMenu() {
   document.getElementById("navigation").classList.toggle("show");
 }
@@ -963,6 +998,52 @@ function searchItems() {
     alert("Nenhuma categoria encontrada.");
   }
 }
+
+// Atualiza a saudação conforme o estado da conta
+async function updateWelcomeCard() {
+  const title = document.getElementById("welcomeTitle");
+  const message = document.getElementById("welcomeText");
+  const buttonText = document.getElementById("welcomeButtonText");
+  const button = document.getElementById("welcomeButton");
+
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session?.user) {
+      title.textContent = "Bem-vinda à Emma Store!";
+      message.textContent =
+        "Entre na sua conta para aproveitar nossa loja.";
+      buttonText.textContent = "Entrar / Registrar";
+      button.href = "conta.html";
+      return;
+    }
+
+    const user = data.session.user;
+
+    const fullName = user.user_metadata?.full_name?.trim();
+    const firstName = fullName
+      ? fullName.split(/\s+/)[0]
+      : "Cliente";
+
+    title.textContent = `Olá, ${firstName}!`;
+
+    message.textContent =
+      "Que bom ter você por aqui. Aproveite sua loja!";
+
+    buttonText.textContent = "Minha conta";
+    button.href = "conta.html";
+
+  } catch (error) {
+    console.error("Erro ao verificar a conta:", error);
+  }
+}
+
+updateWelcomeCard();
+
+supabaseClient.auth.onAuthStateChange(() => {
+  updateWelcomeCard();
+});
+</script>
 </script>
 
 </body>
