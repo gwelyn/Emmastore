@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <title>Emma Store | Área do aluno</title>
+
+  <style>
+    :root {
+      --bg: #09090d;
+      --panel: #121218;
+      --panel2: #191920;
+      --pink: #ff4fa3;
+      --pink2: #ff83bd;
+      --text: #f8f8fc;
+      --muted: #9999a8;
+      --border: rgba(255,255,255,.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    button, a { font: inherit; }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 245px;
+      background: #101016;
+      border-right: 1px solid var(--border);
+      padding: 27px 17px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: .25s;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 850;
+      letter-spacing: -1px;
+      margin: 0 0 38px 10px;
+    }
+
+    .logo span { color: var(--pink); }
+
+    .menu-label {
+      color: #777784;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin: 20px 10px 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #aaaab7;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255,79,163,.12);
+      color: var(--pink2);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    .logout {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #ff8585;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .logout:hover {
+      background: rgba(255,80,80,.08);
+    }
+
+    /* MAIN */
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .menu-button {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ff4fa3, #a83aff);
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .profile-info small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* WELCOME */
+
+    .welcome {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,79,163,.23), transparent 35%),
+        linear-gradient(120deg, #19121c, #17121b 60%, #211224);
+      border: 1px solid rgba(255,79,163,.17);
+      border-radius: 19px;
+      padding: 35px;
+      margin-bottom: 27px;
+    }
+
+    .welcome::after {
+      content: "✦";
+      position: absolute;
+      right: 8%;
+      top: 10%;
+      font-size: 110px;
+      color: rgba(255,79,163,.12);
+      pointer-events: none;
+    }
+
+    .welcome-tag {
+      display: inline-block;
+      background: rgba(255,79,163,.13);
+      color: var(--pink2);
+      border: 1px solid rgba(255,79,163,.2);
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    .welcome h1 {
+      font-size: clamp(23px, 4vw, 34px);
+      max-width: 600px;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .welcome h1 span { color: var(--pink2); }
+
+    .welcome p {
+      color: #b9aebc;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 22px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      background: var(--pink);
+      color: white;
+      padding: 12px 17px;
+      border-radius: 10px;
+      font-weight: 750;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .primary-button:hover {
+      background: #ff72b5;
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS */
+
+    .section {
+      margin-bottom: 29px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+    }
+
+    .section-header a {
+      color: var(--pink2);
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 19px;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px;
+      gap: 8px;
+    }
+
+    .stat-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(255,79,163,.12);
+      color: var(--pink2);
+      font-size: 17px;
+    }
+
+    .stat-value {
+      font-size: 25px;
+      font-weight: 800;
+      margin-top: 15px;
+    }
+
+    .stat-description {
+      color: #777784;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    /* EMPTY COURSE */
+
+    .empty-state {
+      background: var(--panel);
+      border: 1px dashed rgba(255,255,255,.13);
+      border-radius: 15px;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 57px;
+      height: 57px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 15px;
+      border-radius: 17px;
+      background: rgba(255,79,163,.12);
+      font-size: 25px;
+    }
+
+    .empty-state h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto 17px;
+    }
+
+    /* STUDY CARD */
+
+    .study-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(110deg, #15121b, #1b1421);
+      border: 1px solid rgba(255,79,163,.16);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .study-card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .study-card p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      max-width: 430px;
+    }
+
+    .study-card .study-symbol {
+      font-size: 38px;
+      color: var(--pink2);
+    }
+
+    .study-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--pink2);
+      font-size: 11px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer {
+      color: #62626e;
+      font-size: 10px;
+      text-align: center;
+      padding: 25px 0 5px;
+    }
+
+    .message {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media(max-width: 950px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 700px) {
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: -260px;
+      }
+
+      .sidebar.open { left: 0; }
+
+      .main { padding: 18px 14px; }
+
+      .menu-button { display: block; }
+
+      .topbar {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .profile { margin-left: auto; }
+
+      .welcome { padding: 25px 20px; }
+
+      .welcome::after { right: 0; font-size: 75px; }
+
+      .stats { gap: 10px; }
+
+      .stat-card { padding: 14px; }
+
+      .stat-value { font-size: 22px; }
+
+      .study-card { align-items: flex-start; }
+
+      .study-card .study-symbol { font-size: 27px; }
+    }
+
+    @media(max-width: 390px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">emma<span>.</span>store</div>
+
+      <div class="menu-label">ÁREA DO ALUNO</div>
+
+      <a href="dashboard.html" class="nav-link active">
+        <span class="nav-icon">⌂</span>
+        Início
+      </a>
+
+      <a href="cursos.html" class="nav-link">
+        <span class="nav-icon">▣</span>
+        Meus cursos
+      </a>
+
+      <div class="menu-label">FERRAMENTAS</div>
+
+      <a href="emma-study.html" class="nav-link">
+        <span class="nav-icon">✦</span>
+        Emma Study
+      </a>
+
+      <div class="sidebar-bottom">
+        <button class="logout" id="logoutBtn">↪ Sair da conta</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <button class="menu-button" id="menuBtn">☰</button>
+
+        <div class="profile">
+          <div class="avatar" id="avatar">A</div>
+          <div class="profile-info">
+            <strong id="studentName">Aluno</strong>
+            <small>Área de aprendizagem</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div class="welcome-tag">✦ SEU ESPAÇO DE APRENDIZAGEM</div>
+
+        <h1>Olá, <span id="welcomeName">estudante</span>!</h1>
+
+        <p>
+          Seu próximo aprendizado começa aqui.
+          Continue explorando seus cursos e desenvolvendo novas habilidades
+          no seu próprio ritmo.
+        </p>
+
+        <a href="cursos.html" class="primary-button">
+          Explorar meus cursos →
+        </a>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Seu resumo</h2>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card">
+            <div class="stat-top">
+              Cursos publicados
+              <div class="stat-icon">▣</div>
+            </div>
+            <div class="stat-value" id="coursesCount">—</div>
+            <div class="stat-description">Cursos disponíveis na plataforma</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              Minha conta
+              <div class="stat-icon">♙</div>
+            </div>
+            <div class="stat-value" id="accountStatus">—</div>
+            <div class="stat-description">Situação da sua conta</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              Minha jornada
+              <div class="stat-icon">✦</div>
+            </div>
+            <div class="stat-value">Comece!</div>
+            <div class="stat-description">Seu aprendizado está esperando</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Meus cursos</h2>
+          <a href="cursos.html">Ver todos →</a>
+        </div>
+
+        <div class="empty-state">
+          <div class="empty-icon">📚</div>
+          <h3>Seus estudos começam aqui</h3>
+          <p>
+            Acesse a página de cursos para conferir os conteúdos
+            disponíveis e verificar seus acessos.
+          </p>
+          <a href="cursos.html" class="primary-button">
+            Acessar cursos →
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="study-card">
+          <div>
+            <h3>✦ Conheça a Emma Study</h3>
+            <p>
+              Um espaço dedicado à sua aprendizagem, com ferramentas
+              para organizar estudos, revisar conteúdos e desenvolver
+              seus conhecimentos.
+            </p>
+            <a href="emma-study.html" class="study-link">
+              Conhecer ferramentas →
+            </a>
+          </div>
+          <div class="study-symbol">✧</div>
+        </div>
+      </section>
+
+      <div class="footer">
+        © 2026 Emma Store · Todos os direitos reservados.
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+
+  <script>
+    const db = window.supabaseClient;
+
+    const $ = (id) => document.getElementById(id);
+
+    $("menuBtn").addEventListener("click", () => {
+      $("sidebar").classList.toggle("open");
+    });
+
+    async function initDashboard() {
+      if (!db) {
+        $("accountStatus").textContent = "Erro";
+        return;
+      }
+
+      const { data, error } = await db.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.href = "../login.html";
+        return;
+      }
+
+      const user = data.session.user;
+
+      const { data: profile } = await db
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const name =
+        profile?.full_name ||
+        user.user_metadata?.full_name ||
+        user.email?.split("@")[0] ||
+        "Estudante";
+
+      const firstName = name.trim().split(/\s+/)[0];
+
+      $("studentName").textContent = name;
+      $("welcomeName").textContent = firstName;
+      $("avatar").textContent = firstName.charAt(0).toUpperCase();
+      $("accountStatus").textContent = "Ativa";
+
+      await loadCourses();
+    }
+
+    async function loadCourses() {
+      const { count, error } = await db
+        .from("courses")
+        .select("*", { count: "exact", head: true })
+        .eq("published", true);
+
+      if (error) {
+        console.error("Erro ao consultar cursos:", error);
+        $("coursesCount").textContent = "—";
+        return;
+      }
+
+      $("coursesCount").textContent =
+        (count ?? 0).toLocaleString("pt-BR");
+    }
+
+    $("logoutBtn").addEventListener("click", async () => {
+      if (!db) return;
+
+      const { error } = await db.auth.signOut();
+
+      if (error) {
+        alert("Não foi possível sair da conta.");
+        return;
+      }
+
+      window.location.href = "../login.html";
+    });
+
+    initDashboard();
+  </script>
+</body>
+</html>
