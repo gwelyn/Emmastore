@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070a">
+<title>Gerenciar aulas | Emma Store</title>
+
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/components.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09070a;color:#f8edf5;font-family:"DM Sans",sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#100c11;border-right:1px solid #29202b;padding:25px 17px;flex-shrink:0}
+.brand{font-size:22px;font-weight:800;margin:5px 10px 40px}
+.brand span{color:#f18ac5}
+.nav-label{font-size:10px;color:#756a74;letter-spacing:1.5px;padding:0 10px}
+.nav-link{display:block;text-decoration:none;color:#a69ba5;padding:13px;border-radius:9px;font-size:13px;margin:5px 0}
+.nav-link:hover,.nav-link.active{background:#281b29;color:#f18ac5}
+.logout{margin-top:30px;padding:12px;background:none;border:0;color:#f18ac5;cursor:pointer;font:inherit}
+main{flex:1;min-width:0;padding:35px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{font-size:27px;margin:0 0 7px}
+h2{font-size:17px;margin:0 0 7px}
+.muted{font-size:12px;color:#968894}
+.panel{background:#130e14;border:1px solid #29202b;border-radius:15px;padding:22px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:#c9b9c7}
+input,textarea,select{width:100%;padding:13px;background:#0b080d;color:white;border:1px solid #39303b;border-radius:9px;font:inherit;font-size:13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#f18ac5}
+textarea{min-height:150px;resize:vertical}
+button{font:inherit}
+.primary,.secondary,.danger{border:0;border-radius:9px;padding:12px 17px;font-size:12px;font-weight:700;cursor:pointer}
+.primary{background:#e98bc1;color:#160b13}
+.secondary{background:#29202b;color:#eee}
+.danger{background:#3a2029;color:#ff9aaa;padding:8px 11px}
+button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:10px;margin-top:17px}
+.checkbox{display:flex;align-items:center;gap:9px;font-size:12px;color:#c9b9c7}
+.checkbox input{width:16px;accent-color:#f18ac5}
+.item{padding:15px 0;border-bottom:1px solid #29202b}
+.item:last-child{border-bottom:0}
+.item-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item-title{font-size:13px;font-weight:700}
+.item-info{font-size:11px;color:#968894;margin-top:6px;line-height:1.6}
+.item-actions{display:flex;gap:7px;align-items:center}
+.tag{font-size:10px;color:#f18ac5;background:#2b1b2b;padding:5px 8px;border-radius:20px}
+.message{font-size:12px;color:#a69ba5;padding:12px 0}
+.error{color:#ff8998}
+.empty{font-size:12px;color:#968894;padding:18px 0}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:14px;border-right:0;border-bottom:1px solid #29202b}
+.brand{margin:5px 8px 15px}
+.sidebar nav{display:flex;overflow-x:auto;gap:4px}
+.nav-label{display:none}
+.nav-link{white-space:nowrap}
+.logout{margin-top:5px}
+main{padding:22px 14px}
+.grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">emma<span>.</span></div>
+    <p class="nav-label">ADMINISTRAÇÃO</p>
+    <nav>
+        <a href="index.html" class="nav-link">⌂ Visão geral</a>
+        <a href="cursos.html" class="nav-link">▤ Cursos</a>
+        <a href="aulas.html" class="nav-link active">▧ Aulas</a>
+        <a href="usuarios.html" class="nav-link">♙ Usuários</a>
+        <a href="tokens.html" class="nav-link">⌑ Tokens</a>
+    </nav>
+    <button class="logout" id="logoutButton">↪ Sair da conta</button>
+</aside>
+
+<main>
+<header>
+    <div>
+        <h1>Gerenciar aulas</h1>
+        <p class="muted">Organize cursos, módulos e conteúdos das aulas.</p>
+    </div>
+    <span class="tag">✦ Administração</span>
+</header>
+
+<section class="panel">
+    <h2>1. Selecione um curso</h2>
+    <p class="muted">Escolha o curso que deseja organizar.</p>
+    <div class="field">
+        <label for="courseSelect">Curso</label>
+        <select id="courseSelect">
+            <option value="">Carregando cursos...</option>
+        </select>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>2. Criar módulo</h2>
+    <p class="muted">Os módulos agrupam as aulas de cada curso.</p>
+
+    <form id="moduleForm">
+        <div class="grid">
+            <div class="field">
+                <label for="moduleTitle">Nome do módulo *</label>
+                <input id="moduleTitle" required maxlength="150" placeholder="Ex.: Módulo 01 — Introdução">
+            </div>
+            <div class="field">
+                <label for="moduleOrder">Ordem</label>
+                <input id="moduleOrder" type="number" min="0" value="0">
+            </div>
+            <div class="field full">
+                <label for="moduleDescription">Descrição</label>
+                <textarea id="moduleDescription" style="min-height:75px" placeholder="Descrição do módulo..."></textarea>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="primary" id="moduleButton" type="submit">Criar módulo</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>3. Criar aula</h2>
+    <p class="muted">Adicione o conteúdo completo dentro de um módulo.</p>
+
+    <form id="lessonForm">
+        <div class="grid">
+            <div class="field full">
+                <label for="moduleSelect">Módulo *</label>
+                <select id="moduleSelect" required>
+                    <option value="">Selecione um curso primeiro</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label for="lessonTitle">Título da aula *</label>
+                <input id="lessonTitle" required maxlength="150" placeholder="Ex.: Aula 01 — Conceitos fundamentais">
+            </div>
+
+            <div class="field full">
+                <label for="lessonContent">Conteúdo completo da aula *</label>
+                <textarea id="lessonContent" required placeholder="Escreva aqui o conteúdo da aula..."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="videoUrl">Link do vídeo (opcional)</label>
+                <input id="videoUrl" type="url" placeholder="https://...">
+            </div>
+
+            <div class="field">
+                <label for="duration">Duração em minutos</label>
+                <input id="duration" type="number" min="0" placeholder="Ex.: 15">
+            </div>
+
+            <div class="field">
+                <label for="lessonOrder">Ordem da aula</label>
+                <input id="lessonOrder" type="number" min="0" value="0">
+            </div>
+
+            <label class="checkbox">
+                <input id="preview" type="checkbox">
+                Liberar esta aula como prévia gratuita
+            </label>
+        </div>
+
+        <div class="actions">
+            <button class="primary" id="lessonButton" type="submit">Criar aula</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>4. Estrutura do curso</h2>
+    <p class="muted">Visualize os módulos e as aulas cadastrados.</p>
+    <div id="structureMessage" class="message">Selecione um curso para carregar sua estrutura.</div>
+    <div id="structure"></div>
+</section>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const db = window.supabaseClient;
+
+    const courseSelect = document.getElementById("courseSelect");
+    const moduleSelect = document.getElementById("moduleSelect");
+    const structure = document.getElementById("structure");
+    const structureMessage = document.getElementById("structureMessage");
+
+    let modules = [];
+    let lessons = [];
+
+    function showError(message) {
+        structureMessage.textContent = message;
+        structureMessage.className = "message error";
+    }
+
+    async function checkAccess() {
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "../login.html";
+            return false;
+        }
+
+        const metadata = data.user.app_metadata || {};
+        const isOwner = metadata.is_owner === true || metadata.role === "owner";
+
+        const { data: profile, error: profileError } = await db
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        if (!isOwner && profile?.role !== "admin") {
+            alert("Você não tem permissão para acessar esta página.");
+            window.location.href = "../aluno/dashboard.html";
+            return false;
+        }
+
+        return true;
+    }
+
+    async function loadCourses() {
+        const { data, error } = await db
+            .from("courses")
+            .select("id,title")
+            .order("title");
+
+        if (error) throw error;
+
+        courseSelect.innerHTML = '<option value="">Selecione um curso</option>';
+
+        (data || []).forEach(course => {
+            const option = document.createElement("option");
+            option.value = course.id;
+            option.textContent = course.title;
+            courseSelect.appendChild(option);
+        });
+    }
+
+    async function loadModules() {
+        const courseId = courseSelect.value;
+
+        modules = [];
+        lessons = [];
+        structure.innerHTML = "";
+        moduleSelect.innerHTML = '<option value="">Selecione um módulo</option>';
+
+        if (!courseId) {
+            structureMessage.textContent = "Selecione um curso para carregar sua estrutura.";
+            return;
+        }
+
+        structureMessage.textContent = "Carregando módulos e aulas...";
+
+        const { data, error } = await db
+            .from("course_modules")
+            .select("*")
+            .eq("course_id", courseId)
+            .order("sort_order", { ascending: true });
+
+        if (error) {
+            showError("Erro ao carregar módulos: " + error.message);
+            return;
+        }
+
+        modules = data || [];
+
+        for (const module of modules) {
+            const option = document.createElement("option");
+            option.value = module.id;
+            option.textContent = module.title;
+            moduleSelect.appendChild(option);
+        }
+
+        await loadLessons();
+    }
+
+    async function loadLessons() {
+        lessons = [];
+
+        if (!modules.length) {
+            structure.innerHTML = "";
+            structureMessage.textContent = "Nenhum módulo cadastrado neste curso.";
+            return;
+        }
+
+        const moduleIds = modules.map(module => module.id);
+
+        const { data, error } = await db
+            .from("course_lessons")
+            .select("*")
+            .in("module_id", moduleIds)
+            .order("sort_order", { ascending: true });
+
+        if (error) {
+            showError("Erro ao carregar aulas: " + error.message);
+            return;
+        }
+
+        lessons = data || [];
+        renderStructure();
+    }
+
+    function renderStructure() {
+        structure.innerHTML = "";
+        structureMessage.textContent = modules.length + " módulo(s) encontrado(s).";
+
+        modules.forEach(module => {
+            const box = document.createElement("div");
+            box.className = "item";
+
+            const top = document.createElement("div");
+            top.className = "item-top";
+
+            const title = document.createElement("div");
+            title.className = "item-title";
+            title.textContent = module.title;
+
+            const count = document.createElement("span");
+            count.className = "tag";
+
+            const moduleLessons = lessons.filter(
+                lesson => lesson.module_id === module.id
+            );
+
+            count.textContent = moduleLessons.length + " aula(s)";
+            top.append(title, count);
+            box.appendChild(top);
+
+            if (module.description) {
+                const description = document.createElement("div");
+                description.className = "item-info";
+                description.textContent = module.description;
+                box.appendChild(description);
+            }
+
+            moduleLessons.forEach(lesson => {
+                const lessonBox = document.createElement("div");
+                lessonBox.className = "item-info";
+                lessonBox.style.padding = "12px 10px 5px";
+                lessonBox.textContent =
+                    "↳ " + lesson.title +
+                    (lesson.is_preview ? " · Prévia gratuita" : "");
+                box.appendChild(lessonBox);
+            });
+
+            structure.appendChild(box);
+        });
+    }
+
+    document.getElementById("moduleForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const courseId = courseSelect.value;
+
+        if (!courseId) {
+            alert("Selecione um curso primeiro.");
+            return;
+        }
+
+        const button = document.getElementById("moduleButton");
+        button.disabled = true;
+
+        try {
+            const { error } = await db.from("course_modules").insert({
+                course_id: courseId,
+                title: document.getElementById("moduleTitle").value.trim(),
+                description: document.getElementById("moduleDescription").value.trim(),
+                sort_order: Math.max(0, Number(document.getElementById("moduleOrder").value) || 0)
+            });
+
+            if (error) throw error;
+
+            event.target.reset();
+            document.getElementById("moduleOrder").value = "0";
+
+            await loadModules();
+            alert("Módulo criado com sucesso!");
+
+        } catch (error) {
+            showError("Não foi possível criar o módulo: " + error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    document.getElementById("lessonForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const moduleId = moduleSelect.value;
+
+        if (!moduleId) {
+            alert("Selecione um módulo.");
+            return;
+        }
+
+        const button = document.getElementById("lessonButton");
+        button.disabled = true;
+
+        const durationValue = document.getElementById("duration").value;
+
+        try {
+            const { error } = await db.from("course_lessons").insert({
+                module_id: moduleId,
+                title: document.getElementById("lessonTitle").value.trim(),
+                content: document.getElementById("lessonContent").value.trim(),
+                video_url: document.getElementById("videoUrl").value.trim() || null,
+                duration_minutes: durationValue === "" ? null : Number(durationValue),
+                sort_order: Math.max(0, Number(document.getElementById("lessonOrder").value) || 0),
+                is_preview: document.getElementById("preview").checked
+            });
+
+            if (error) throw error;
+
+            event.target.reset();
+            document.getElementById("lessonOrder").value = "0";
+
+            await loadLessons();
+            alert("Aula criada com sucesso!");
+
+        } catch (error) {
+            showError("Não foi possível criar a aula: " + error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    courseSelect.addEventListener("change", loadModules);
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+            alert("Erro ao sair: " + error.message);
+            return;
+        }
+
+        window.location.href = "../login.html";
+    });
+
+    if (!db) {
+        showError("Conexão com o Supabase não encontrada.");
+        return;
+    }
+
+    try {
+        const allowed = await checkAccess();
+        if (!allowed) return;
+
+        await loadCourses();
+    } catch (error) {
+        showError("Erro ao iniciar a página: " + error.message);
+    }
+});
+</script>
+
+</body>
+</html>
