@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070a">
+<title>Usuários | Emma Store</title>
+
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/components.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09070a;color:#f8edf5;font-family:"DM Sans",sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#100c11;border-right:1px solid #29202b;padding:25px 17px;flex-shrink:0}
+.brand{font-size:22px;font-weight:800;margin:5px 10px 40px}
+.brand span{color:#f18ac5}
+.nav-label{font-size:10px;color:#756a74;letter-spacing:1.5px;padding:0 10px}
+.nav-link{display:block;text-decoration:none;color:#a69ba5;padding:13px;border-radius:9px;font-size:13px;margin:5px 0}
+.nav-link:hover,.nav-link.active{background:#281b29;color:#f18ac5}
+.logout{margin-top:30px;padding:12px;background:none;border:0;color:#f18ac5;cursor:pointer;font:inherit}
+main{flex:1;min-width:0;padding:35px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{font-size:27px;margin:0 0 7px}
+h2{font-size:16px;margin:0}
+.muted{font-size:12px;color:#968894}
+.panel{background:#130e14;border:1px solid #29202b;border-radius:15px;padding:22px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.stat{background:#130e14;border:1px solid #29202b;border-radius:13px;padding:20px}
+.stat p{font-size:12px;color:#968894;margin:0 0 12px}
+.stat strong{font-size:25px}
+.toolbar{display:flex;gap:10px;align-items:center;margin:20px 0}
+.search{flex:1;min-width:0;background:#0b080d;border:1px solid #39303b;border-radius:9px;padding:13px;color:white;font:inherit;font-size:13px;outline:none}
+.search:focus{border-color:#f18ac5}
+button{font:inherit}
+.secondary{background:#29202b;color:#eee;border:0;border-radius:9px;padding:12px 16px;font-size:12px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{text-align:left;color:#827581;font-size:10px;letter-spacing:1px;padding:13px 10px;border-bottom:1px solid #29202b}
+td{padding:15px 10px;font-size:12px;border-bottom:1px solid #29202b}
+.user-name{font-weight:700;color:#f4e8f2}
+.user-email{color:#a69ba5}
+.role{display:inline-block;padding:6px 9px;border-radius:20px;font-size:10px}
+.admin{background:#39253a;color:#f18ac5}
+.customer{background:#24202a;color:#c4b5c5}
+.message{font-size:12px;color:#a69ba5;padding:15px 0}
+.error{color:#ff8998}
+.empty{text-align:center;padding:30px;color:#968894;font-size:12px}
+.count-label{font-size:11px;color:#968894}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:14px;border-right:0;border-bottom:1px solid #29202b}
+.brand{margin:5px 8px 15px}
+.sidebar nav{display:flex;overflow-x:auto;gap:4px}
+.nav-label{display:none}
+.nav-link{white-space:nowrap}
+.logout{margin-top:5px}
+main{padding:22px 14px}
+.stats{grid-template-columns:1fr}
+h1{font-size:22px}
+.toolbar{flex-wrap:wrap}
+.search{flex-basis:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">emma<span>.</span></div>
+    <p class="nav-label">ADMINISTRAÇÃO</p>
+    <nav>
+        <a href="index.html" class="nav-link">⌂ Visão geral</a>
+        <a href="cursos.html" class="nav-link">▤ Cursos</a>
+        <a href="aulas.html" class="nav-link">▧ Aulas</a>
+        <a href="usuarios.html" class="nav-link active">♙ Usuários</a>
+        <a href="tokens.html" class="nav-link">⌑ Tokens</a>
+    </nav>
+    <button class="logout" id="logoutButton">↪ Sair da conta</button>
+</aside>
+
+<main>
+
+<header>
+    <div>
+        <h1>Usuários</h1>
+        <p class="muted">Consulte as contas cadastradas na Emma Store.</p>
+    </div>
+    <span class="role admin">✦ Administração</span>
+</header>
+
+<section class="stats">
+    <div class="stat">
+        <p>Total de usuários</p>
+        <strong id="totalUsers">—</strong>
+    </div>
+
+    <div class="stat">
+        <p>Administradores</p>
+        <strong id="totalAdmins">—</strong>
+    </div>
+
+    <div class="stat">
+        <p>Clientes</p>
+        <strong id="totalCustomers">—</strong>
+    </div>
+</section>
+
+<section class="panel">
+
+    <div>
+        <h2>Contas cadastradas</h2>
+        <p class="muted">Informações consultadas no banco de dados.</p>
+    </div>
+
+    <div class="toolbar">
+        <input
+            type="search"
+            id="searchInput"
+            class="search"
+            placeholder="Pesquisar por nome ou e-mail..."
+        >
+
+        <button class="secondary" id="refreshButton">
+            ↻ Atualizar
+        </button>
+    </div>
+
+    <div class="count-label" id="resultCount"></div>
+
+    <div id="loadingMessage" class="message">
+        Carregando usuários...
+    </div>
+
+    <div id="errorMessage" class="message error" hidden></div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>USUÁRIO</th>
+                    <th>E-MAIL</th>
+                    <th>PERFIL</th>
+                    <th>CADASTRO</th>
+                </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+        </table>
+    </div>
+
+    <div id="emptyMessage" class="empty" hidden>
+        Nenhum usuário encontrado.
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const db = window.supabaseClient;
+
+    const table = document.getElementById("usersTable");
+    const loading = document.getElementById("loadingMessage");
+    const errorBox = document.getElementById("errorMessage");
+    const empty = document.getElementById("emptyMessage");
+    const search = document.getElementById("searchInput");
+
+    let users = [];
+
+    function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+    }
+
+    function hideError() {
+        errorBox.hidden = true;
+        errorBox.textContent = "";
+    }
+
+    function formatDate(value) {
+        if (!value) return "—";
+
+        return new Date(value).toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+    }
+
+    async function checkAccess() {
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "../login.html";
+            return false;
+        }
+
+        const metadata = data.user.app_metadata || {};
+
+        const isOwner =
+            metadata.is_owner === true ||
+            metadata.role === "owner";
+
+        const { data: profile, error: profileError } = await db
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        const isAdmin = isOwner || profile?.role === "admin";
+
+        if (!isAdmin) {
+            alert("Você não tem permissão para acessar esta página.");
+            window.location.href = "../aluno/dashboard.html";
+            return false;
+        }
+
+        return true;
+    }
+
+    async function loadUsers() {
+        loading.hidden = false;
+        loading.textContent = "Carregando usuários...";
+        hideError();
+
+        const { data, error } = await db
+            .from("profiles")
+            .select("id, full_name, email, role, created_at")
+            .order("created_at", { ascending: false });
+
+        loading.hidden = true;
+
+        if (error) {
+            showError("Não foi possível carregar os usuários: " + error.message);
+            return;
+        }
+
+        users = data || [];
+
+        document.getElementById("totalUsers").textContent = users.length;
+
+        document.getElementById("totalAdmins").textContent =
+            users.filter(user => user.role === "admin").length;
+
+        document.getElementById("totalCustomers").textContent =
+            users.filter(user => user.role === "customer").length;
+
+        renderUsers();
+    }
+
+    function renderUsers() {
+        const term = search.value.trim().toLowerCase();
+
+        const filtered = users.filter(user => {
+            const name = (user.full_name || "").toLowerCase();
+            const email = (user.email || "").toLowerCase();
+
+            return name.includes(term) || email.includes(term);
+        });
+
+        table.innerHTML = "";
+        empty.hidden = filtered.length !== 0;
+
+        document.getElementById("resultCount").textContent =
+            filtered.length + " usuário(s) encontrado(s)";
+
+        filtered.forEach(user => {
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            const name = document.createElement("div");
+            name.className = "user-name";
+            name.textContent = user.full_name || "Nome não informado";
+            nameCell.appendChild(name);
+
+            const emailCell = document.createElement("td");
+            emailCell.className = "user-email";
+            emailCell.textContent = user.email || "E-mail não informado";
+
+            const roleCell = document.createElement("td");
+            const role = document.createElement("span");
+
+            role.className = "role " +
+                (user.role === "admin" ? "admin" : "customer");
+
+            role.textContent =
+                user.role === "admin" ? "Administrador" : "Cliente";
+
+            roleCell.appendChild(role);
+
+            const dateCell = document.createElement("td");
+            dateCell.textContent = formatDate(user.created_at);
+
+            row.append(nameCell, emailCell, roleCell, dateCell);
+            table.appendChild(row);
+        });
+    }
+
+    search.addEventListener("input", renderUsers);
+
+    document.getElementById("refreshButton").addEventListener("click", loadUsers);
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+            alert("Não foi possível sair: " + error.message);
+            return;
+        }
+
+        window.location.href = "../login.html";
+    });
+
+    if (!db) {
+        loading.hidden = true;
+        showError("Conexão com o Supabase não encontrada.");
+        return;
+    }
+
+    try {
+        const allowed = await checkAccess();
+        if (!allowed) return;
+
+        await loadUsers();
+
+    } catch (error) {
+        loading.hidden = true;
+        showError("Erro ao iniciar a página: " + error.message);
+    }
+
+});
+</script>
+
+</body>
+</html>
