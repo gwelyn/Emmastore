@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emma Store | Administração</title>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+
+  <style>
+    :root {
+      --pink: #ff4fa3;
+      --pink-light: #ff82bd;
+      --bg: #09090d;
+      --panel: #121218;
+      --panel-2: #191920;
+      --border: rgba(255,255,255,.08);
+      --muted: #9999a8;
+      --white: #f8f8fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    button, a { font: inherit; }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #101016;
+      border-right: 1px solid var(--border);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      margin: 0 0 38px 10px;
+    }
+
+    .brand span { color: var(--pink); }
+
+    .menu-label {
+      color: #777784;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin: 20px 10px 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #aaaab7;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: rgba(255,79,163,.12);
+      color: var(--pink-light);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .welcome h1 {
+      font-size: 25px;
+      margin: 0 0 7px;
+      letter-spacing: -.7px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+    }
+
+    .avatar {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff4fa3, #a83aff);
+      font-weight: 800;
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .profile-info span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      margin: 0 0 17px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .stat-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      background: rgba(255,79,163,.12);
+      display: grid;
+      place-items: center;
+      color: var(--pink-light);
+      font-size: 17px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 18px;
+    }
+
+    .stat-note {
+      color: #777784;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 21px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header h2 {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .panel-header span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shortcut {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      color: var(--white);
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .shortcut:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .shortcut-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,79,163,.12);
+      font-size: 18px;
+    }
+
+    .shortcut strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .shortcut small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .status:last-child { border: 0; }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #40d99b;
+      box-shadow: 0 0 9px rgba(64,217,155,.5);
+    }
+
+    .status-text {
+      flex: 1;
+      color: #c8c8d2;
+    }
+
+    .status-value {
+      color: #40d99b;
+      font-size: 10px;
+    }
+
+    .loading { color: var(--muted); }
+
+    .error-message {
+      color: #ff8585;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .logout {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #ff8585;
+      text-align: left;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .logout:hover { background: rgba(255,80,80,.09); }
+
+    .mobile-menu {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: white;
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1050px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        bottom: 0;
+        left: -270px;
+        transition: .25s;
+      }
+
+      .sidebar.open { left: 0; }
+
+      .main { padding: 20px 15px; }
+
+      .mobile-menu { display: block; }
+
+      .topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .welcome { flex: 1; }
+
+      .welcome h1 { font-size: 21px; }
+
+      .stats { gap: 10px; }
+
+      .stat-card { padding: 14px; }
+
+      .stat-value { font-size: 23px; }
+
+      .shortcuts { grid-template-columns: 1fr; }
+
+      .admin-profile { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">emma<span>.</span>store</div>
+
+      <div class="menu-label">PRINCIPAL</div>
+
+      <a href="index.html" class="nav-link active">
+        <span class="nav-icon">⌂</span> Dashboard
+      </a>
+
+      <div class="menu-label">GERENCIAMENTO</div>
+
+      <a href="cursos.html" class="nav-link">
+        <span class="nav-icon">▣</span> Cursos
+      </a>
+
+      <a href="aulas.html" class="nav-link">
+        <span class="nav-icon">▤</span> Módulos e aulas
+      </a>
+
+      <a href="usuarios.html" class="nav-link">
+        <span class="nav-icon">♙</span> Usuários
+      </a>
+
+      <a href="tokens.html" class="nav-link">
+        <span class="nav-icon">◇</span> Tokens de acesso
+      </a>
+
+      <div class="sidebar-bottom">
+        <button class="logout" id="logoutBtn">↪ Sair da conta</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn">☰</button>
+
+        <div class="welcome">
+          <h1>Painel administrativo ✦</h1>
+          <p>Gerencie sua loja e acompanhe os dados da Emma Store.</p>
+        </div>
+
+        <div class="admin-profile">
+          <div class="avatar">E</div>
+          <div class="profile-info">
+            <strong id="adminName">Administradora</strong>
+            <span>Proprietária</span>
+          </div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Visão geral</h2>
+
+      <section class="stats">
+        <article class="stat-card">
+          <div class="stat-top">
+            Cursos cadastrados
+            <div class="stat-icon">▣</div>
+          </div>
+          <div class="stat-value loading" id="coursesCount">—</div>
+          <div class="stat-note">Total de cursos na plataforma</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Usuários cadastrados
+            <div class="stat-icon">♙</div>
+          </div>
+          <div class="stat-value loading" id="usersCount">—</div>
+          <div class="stat-note">Perfis registrados</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Tokens disponíveis
+            <div class="stat-icon">◇</div>
+          </div>
+          <div class="stat-value loading" id="tokensCount">—</div>
+          <div class="stat-note">Acessos aguardando ativação</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Pedidos registrados
+            <div class="stat-icon">▤</div>
+          </div>
+          <div class="stat-value loading" id="ordersCount">—</div>
+          <div class="stat-note">Total de pedidos na loja</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Acesso rápido</h2>
+            <span>Gerencie sua plataforma</span>
+          </div>
+
+          <div class="shortcuts">
+            <a href="cursos.html" class="shortcut">
+              <div class="shortcut-icon">📚</div>
+              <div>
+                <strong>Gerenciar cursos</strong>
+                <small>Cadastrar e editar cursos</small>
+              </div>
+            </a>
+
+            <a href="aulas.html" class="shortcut">
+              <div class="shortcut-icon">📝</div>
+              <div>
+                <strong>Módulos e aulas</strong>
+                <small>Organizar conteúdos</small>
+              </div>
+            </a>
+
+            <a href="usuarios.html" class="shortcut">
+              <div class="shortcut-icon">👥</div>
+              <div>
+                <strong>Usuários</strong>
+                <small>Consultar perfis</small>
+              </div>
+            </a>
+
+            <a href="tokens.html" class="shortcut">
+              <div class="shortcut-icon">🔑</div>
+              <div>
+                <strong>Tokens</strong>
+                <small>Gerar e administrar acessos</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Status da plataforma</h2>
+            <span>Conexões</span>
+          </div>
+
+          <div class="status">
+            <div class="status-dot"></div>
+            <div class="status-text">Painel administrativo</div>
+            <div class="status-value">Ativo</div>
+          </div>
+
+          <div class="status">
+            <div class="status-dot" id="databaseDot"></div>
+            <div class="status-text">Banco de dados Supabase</div>
+            <div class="status-value" id="databaseStatus">Verificando</div>
+          </div>
+
+          <div class="status">
+            <div class="status-dot"></div>
+            <div class="status-text">Sistema de autenticação</div>
+            <div class="status-value">Configurado</div>
+          </div>
+
+          <p class="error-message" id="errorMessage"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+
+  <script>
+    const db = window.supabaseClient;
+
+    const $ = (id) => document.getElementById(id);
+
+    $("menuBtn").addEventListener("click", () => {
+      $("sidebar").classList.toggle("open");
+    });
+
+    async function initAdmin() {
+      if (!db) {
+        $("errorMessage").textContent =
+          "Não foi possível carregar a conexão com o Supabase.";
+        $("databaseStatus").textContent = "Desconectado";
+        $("databaseDot").style.background = "#ff6565";
+        return;
+      }
+
+      const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
+
+      const session = sessionData?.session;
+
+      if (sessionError || !session) {
+        window.location.href = "../login.html";
+        return;
+      }
+
+      const user = session.user;
+      const metadata = user.app_metadata || {};
+
+      const isOwner =
+        metadata.role === "owner" ||
+        metadata.is_owner === true;
+
+      const { data: profile, error: profileError } = await db
+        .from("profiles")
+        .select("full_name, role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const isAdmin = profile?.role === "admin";
+
+      if (!isOwner && !isAdmin) {
+        await db.auth.signOut();
+        window.location.href = "../login.html";
+        return;
+      }
+
+      $("adminName").textContent =
+        profile?.full_name || user.email || "Administradora";
+
+      $("databaseStatus").textContent = "Conectado";
+      $("databaseDot").style.background = "#40d99b";
+
+      await loadStatistics();
+    }
+
+    async function countRows(table, filters) {
+      let query = db
+        .from(table)
+        .select("*", { count: "exact", head: true });
+
+      if (filters) query = filters(query);
+
+      const { count, error } = await query;
+
+      if (error) {
+        console.error("Erro ao contar " + table, error);
+        return null;
+      }
+
+      return count ?? 0;
+    }
+
+    async function loadStatistics() {
+      const results = await Promise.all([
+        countRows("courses"),
+        countRows("profiles"),
+        countRows("access_tokens", (q) =>
+          q.eq("status", "available")
+        ),
+        countRows("orders")
+      ]);
+
+      const ids = [
+        "coursesCount",
+        "usersCount",
+        "tokensCount",
+        "ordersCount"
+      ];
+
+      results.forEach((value, index) => {
+        $(ids[index]).textContent =
+          value === null ? "—" : value.toLocaleString("pt-BR");
+        $(ids[index]).classList.remove("loading");
+      });
+    }
+
+    $("logoutBtn").addEventListener("click", async () => {
+      if (!db) return;
+
+      const { error } = await db.auth.signOut();
+
+      if (error) {
+        alert("Não foi possível sair da conta.");
+        return;
+      }
+
+      window.location.href = "../login.html";
+    });
+
+    initAdmin();
+  </script>
+</body>
+</html>
