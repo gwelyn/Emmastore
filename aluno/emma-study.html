@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <title>Emma Study | Emma Store</title>
+
+  <style>
+    :root {
+      --bg: #09090d;
+      --panel: #121218;
+      --panel2: #191920;
+      --pink: #ff4fa3;
+      --pink2: #ff83bd;
+      --text: #f8f8fc;
+      --muted: #9999a8;
+      --border: rgba(255,255,255,.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 245px;
+      background: #101016;
+      border-right: 1px solid var(--border);
+      padding: 27px 17px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: .25s;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 850;
+      letter-spacing: -1px;
+      margin: 0 0 38px 10px;
+    }
+
+    .logo span { color: var(--pink); }
+
+    .menu-label {
+      color: #777784;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin: 20px 10px 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #aaaab7;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255,79,163,.12);
+      color: var(--pink2);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    .logout {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #ff8585;
+      text-align: left;
+    }
+
+    /* MAIN */
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .menu-button {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 9px 12px;
+      border-radius: 9px;
+    }
+
+    .student {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading small {
+      color: var(--pink2);
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      font-weight: 800;
+    }
+
+    .heading h1 {
+      font-size: 29px;
+      margin: 10px 0;
+      letter-spacing: -.8px;
+    }
+
+    .heading h1 span { color: var(--pink2); }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,79,163,.25), transparent 35%),
+        linear-gradient(120deg, #19121c, #17121b 65%, #211224);
+      border: 1px solid rgba(255,79,163,.18);
+      border-radius: 17px;
+      padding: 27px;
+      margin-bottom: 27px;
+    }
+
+    .hero-tag {
+      color: var(--pink2);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      margin: 13px 0 9px;
+    }
+
+    .hero p {
+      color: #c0b4c2;
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+
+    /* TOOLS */
+
+    .section-title {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .tool-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 19px;
+      transition: .2s;
+    }
+
+    .tool-card:hover {
+      border-color: rgba(255,79,163,.4);
+      transform: translateY(-2px);
+    }
+
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,79,163,.12);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .tool-card h3 {
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .tool-card p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      min-height: 36px;
+    }
+
+    .tool-card button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--pink2);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tool-card button:hover {
+      background: rgba(255,79,163,.12);
+    }
+
+    /* WORKSPACE */
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 17px;
+      margin-bottom: 25px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel h2 {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 9px;
+      padding: 11px;
+      outline: none;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field:focus {
+      border-color: var(--pink);
+    }
+
+    textarea.field {
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.6;
+    }
+
+    .pink-button {
+      background: var(--pink);
+      border: 0;
+      color: white;
+      border-radius: 9px;
+      padding: 11px 15px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .pink-button:hover {
+      background: #ff72b5;
+    }
+
+    .secondary-button {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 11px;
+    }
+
+    .note-status {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 10px;
+    }
+
+    /* FLASHCARDS */
+
+    .flashcard {
+      min-height: 155px;
+      background: linear-gradient(135deg, #211426, #17121d);
+      border: 1px solid rgba(255,79,163,.2);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 13px;
+    }
+
+    .flashcard small {
+      color: var(--pink2);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
+    }
+
+    .flashcard strong {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .flash-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .flash-actions button {
+      flex: 1;
+    }
+
+    /* TIMER */
+
+    .timer-panel {
+      text-align: center;
+    }
+
+    .timer-display {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 15px 0;
+      color: var(--pink2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-hint {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 13px;
+    }
+
+    /* MODAL */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      background: #15151d;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 23px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 { font-size: 16px; }
+
+    .close-button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 22px;
+    }
+
+    .modal-description {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .coming-soon {
+      border: 1px solid rgba(255,79,163,.18);
+      background: rgba(255,79,163,.07);
+      color: var(--pink2);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 11px;
+      line-height: 1.6;
+      margin-bottom: 17px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #62626e;
+      font-size: 10px;
+      padding: 25px 0 5px;
+    }
+
+    @media(max-width: 1050px) {
+      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 700px) {
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: -260px;
+      }
+
+      .sidebar.open { left: 0; }
+
+      .main { padding: 18px 14px; }
+      .menu-button { display: block; }
+      .topbar { justify-content: flex-start; }
+      .student { margin-left: auto; }
+      .heading h1 { font-size: 24px; }
+      .hero { padding: 22px; }
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">emma<span>.</span>store</div>
+
+      <div class="menu-label">ÁREA DO ALUNO</div>
+
+      <a href="dashboard.html" class="nav-link">
+        <span class="nav-icon">⌂</span> Início
+      </a>
+
+      <a href="cursos.html" class="nav-link">
+        <span class="nav-icon">▣</span> Meus cursos
+      </a>
+
+      <div class="menu-label">FERRAMENTAS</div>
+
+      <a href="emma-study.html" class="nav-link active">
+        <span class="nav-icon">✦</span> Emma Study
+      </a>
+
+      <div class="sidebar-bottom">
+        <button class="logout" id="logoutBtn">↪ Sair da conta</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <button class="menu-button" id="menuBtn">☰</button>
+        <div class="student" id="studentName">Área de aprendizagem</div>
+      </header>
+
+      <section class="heading">
+        <small>EMMA INTELLIGENCE</small>
+        <h1>Emma <span>Study</span> ✦</h1>
+        <p>Seu espaço para organizar, revisar e desenvolver seus conhecimentos.</p>
+      </section>
+
+      <section class="hero">
+        <div class="hero-tag">✦ SEU ASSISTENTE DE APRENDIZAGEM</div>
+        <h2>Estude do seu jeito.</h2>
+        <p>
+          Organize suas anotações, pratique com flashcards e
+          reserve momentos para se concentrar. Tudo em um só lugar.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Ferramentas de estudo</h2>
+
+        <div class="tools-grid">
+
+          <article class="tool-card">
+            <div class="tool-icon">📝</div>
+            <h3>Minhas anotações</h3>
+            <p>Registre ideias, explicações e informações importantes das aulas.</p>
+            <button data-tool="notes">Abrir anotações →</button>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon">🧠</div>
+            <h3>Flashcards</h3>
+            <p>Revise conceitos e teste sua memória com cartões de perguntas e respostas.</p>
+            <button data-tool="flashcards">Estudar flashcards →</button>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon">⏱️</div>
+            <h3>Foco e concentração</h3>
+            <p>Organize sessões de estudo com um temporizador.</p>
+            <button data-tool="timer">Abrir temporizador →</button>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon">✨</div>
+            <h3>Resumo inteligente</h3>
+            <p>Ferramenta planejada para ajudar a resumir materiais de estudo.</p>
+            <button data-tool="summary">Conhecer recurso →</button>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon">📖</div>
+            <h3>Tutor de estudos</h3>
+            <p>Um futuro assistente para explicar assuntos e ajudar na aprendizagem.</p>
+            <button data-tool="tutor">Conhecer recurso →</button>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon">📊</div>
+            <h3>Organização de estudos</h3>
+            <p>Planeje suas sessões e acompanhe suas atividades.</p>
+            <button data-tool="planner">Conhecer recurso →</button>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="workspace">
+
+        <div class="panel" id="notesPanel">
+          <h2>📝 Minhas anotações</h2>
+
+          <label class="field-label" for="noteTitle">Título</label>
+          <input
+            id="noteTitle"
+            class="field"
+            type="text"
+            maxlength="100"
+            placeholder="Ex.: Resumo da aula 01"
+          >
+
+          <label class="field-label" for="noteText">Conteúdo</label>
+          <textarea
+            id="noteText"
+            class="field"
+            placeholder="Escreva suas anotações aqui..."
+          ></textarea>
+
+          <button class="pink-button" id="saveNote">Salvar anotação</button>
+          <p class="note-status" id="noteStatus">Suas anotações ficam salvas neste dispositivo.</p>
+        </div>
+
+        <div class="panel">
+          <h2>🧠 Flashcards de demonstração</h2>
+
+          <div class="flashcard">
+            <small id="flashLabel">Pergunta</small>
+            <strong id="flashText">O que significa HTML?</strong>
+          </div>
+
+          <div class="flash-actions">
+            <button class="secondary-button" id="previousFlash">← Anterior</button>
+            <button class="pink-button" id="flipFlash">Ver resposta</button>
+            <button class="secondary-button" id="nextFlash">Próximo →</button>
+          </div>
+
+          <p class="note-status" id="flashCounter">Cartão 1 de 3</p>
+        </div>
+
+      </section>
+
+      <section class="panel timer-panel" id="timerPanel">
+        <h2>⏱️ Temporizador de concentração</h2>
+        <p class="note-status">Escolha um tempo para sua próxima sessão.</p>
+
+        <div class="timer-display" id="timerDisplay">25:00</div>
+
+        <div class="timer-controls">
+          <button class="secondary-button" data-minutes="15">15 minutos</button>
+          <button class="secondary-button" data-minutes="25">25 minutos</button>
+          <button class="secondary-button" data-minutes="45">45 minutos</button>
+        </div>
+
+        <div class="timer-controls" style="margin-top:12px">
+          <button class="pink-button" id="startTimer">Iniciar</button>
+          <button class="secondary-button" id="pauseTimer">Pausar</button>
+          <button class="secondary-button" id="resetTimer">Reiniciar</button>
+        </div>
+
+        <p class="timer-hint" id="timerStatus">Pronto para começar?</p>
+      </section>
+
+      <div class="footer">
+        © 2026 Emma Store · Emma Study
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL DE RECURSOS -->
+
+  <div class="modal" id="featureModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Recurso</h2>
+        <button class="close-button" id="closeModal">×</button>
+      </div>
+
+      <p class="modal-description" id="modalDescription"></p>
+
+      <div class="coming-soon">
+        Este recurso está planejado para uma próxima etapa da Emma Study.
+        Ele ainda não está conectado a um serviço de inteligência artificial.
+      </div>
+
+      <button class="pink-button" id="modalOk">Entendi</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+
+  <script>
+    const db = window.supabaseClient;
+    const $ = id => document.getElementById(id);
+
+    // MENU
+
+    $("menuBtn").addEventListener("click", () => {
+      $("sidebar").classList.toggle("open");
+    });
+
+    // AUTENTICAÇÃO
+
+    async function init() {
+      if (!db) {
+        $("studentName").textContent = "Erro de conexão";
+        return;
+      }
+
+      const { data, error } = await db.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.href = "../login.html";
+        return;
+      }
+
+      const user = data.session.user;
+
+      const { data: profile } = await db
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      $("studentName").textContent =
+        profile?.full_name ||
+        user.user_metadata?.full_name ||
+        user.email ||
+        "Estudante";
+
+      loadNote();
+    }
+
+    // ANOTAÇÕES LOCAIS
+
+    function getNoteKey() {
+      return "emma_study_note_" + (
+        db?.auth?.getSession ? "student" : "local"
+      );
+    }
+
+    function loadNote() {
+      try {
+        const saved = localStorage.getItem(getNoteKey());
+
+        if (saved) {
+          const note = JSON.parse(saved);
+          $("noteTitle").value = note.title || "";
+          $("noteText").value = note.text || "";
+          $("noteStatus").textContent = "Anotação carregada neste dispositivo.";
+        }
+      } catch (error) {
+        console.error("Erro ao carregar anotação:", error);
+      }
+    }
+
+    $("saveNote").addEventListener("click", () => {
+      const title = $("noteTitle").value.trim();
+      const text = $("noteText").value.trim();
+
+      if (!title && !text) {
+        $("noteStatus").textContent = "Escreva algo antes de salvar.";
+        return;
+      }
+
+      try {
+        localStorage.setItem(
+          getNoteKey(),
+          JSON.stringify({
+            title,
+            text,
+            updatedAt: new Date().toISOString()
+          })
+        );
+
+        $("noteStatus").textContent = "Anotação salva neste dispositivo!";
+      } catch (error) {
+        $("noteStatus").textContent =
+          "Não foi possível salvar. Verifique o armazenamento do navegador.";
+      }
+    });
+
+    // FLASHCARDS
+
+    const flashcards = [
+      {
+        question: "O que significa HTML?",
+        answer: "HyperText Markup Language. É uma linguagem de marcação usada para estruturar páginas web."
+      },
+      {
+        question: "Para que serve o CSS?",
+        answer: "Para definir a apresentação visual de páginas web, como cores, fontes, espaçamentos e layouts."
+      },
+      {
+        question: "O que é JavaScript?",
+        answer: "É uma linguagem de programação usada para adicionar comportamento e interatividade às páginas."
+      }
+    ];
+
+    let flashIndex = 0;
+    let showingAnswer = false;
+
+    function renderFlashcard() {
+      const card = flashcards[flashIndex];
+
+      $("flashLabel").textContent =
+        showingAnswer ? "Resposta" : "Pergunta";
+
+      $("flashText").textContent =
+        showingAnswer ? card.answer : card.question;
+
+      $("flashCounter").textContent =
+        "Cartão " + (flashIndex + 1) + " de " + flashcards.length;
+
+      $("flipFlash").textContent =
+        showingAnswer ? "Ver pergunta" : "Ver resposta";
+    }
+
+    $("flipFlash").addEventListener("click", () => {
+      showingAnswer = !showingAnswer;
+      renderFlashcard();
+    });
+
+    $("nextFlash").addEventListener("click", () => {
+      flashIndex = (flashIndex + 1) % flashcards.length;
+      showingAnswer = false;
+      renderFlashcard();
+    });
+
+    $("previousFlash").addEventListener("click", () => {
+      flashIndex =
+        (flashIndex - 1 + flashcards.length) % flashcards.length;
+
+      showingAnswer = false;
+      renderFlashcard();
+    });
+    // TEMPORIZADOR
+
+    let remainingSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+
+      $("timerDisplay").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval !== null) return;
+
+      if (remainingSeconds <= 0) {
+        remainingSeconds = 25 * 60;
+      }
+
+      $("timerStatus").textContent = "Sessão em andamento...";
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        renderTimer();
+
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          $("timerStatus").textContent =
+            "Sessão concluída! Parabéns pelo foco.";
+          alert("Sua sessão de concentração terminou!");
+        }
+      }, 1000);
+    }
+
+    $("startTimer").addEventListener("click", startTimer);
+
+    $("pauseTimer").addEventListener("click", () => {
+      stopTimer();
+      $("timerStatus").textContent = "Sessão pausada.";
+    });
+
+    $("resetTimer").addEventListener("click", () => {
+      stopTimer();
+      remainingSeconds = 25 * 60;
+      renderTimer();
+      $("timerStatus").textContent = "Temporizador reiniciado.";
+    });
+
+    document.querySelectorAll("[data-minutes]").forEach(button => {
+      button.addEventListener("click", () => {
+        stopTimer();
+        remainingSeconds = Number(button.dataset.minutes) * 60;
+        renderTimer();
+        $("timerStatus").textContent = "Tempo selecionado.";
+      });
+    });
+
+    // MODAIS
+
+    const features = {
+      notes: {
+        title: "Minhas anotações",
+        description: "Registre e salve suas anotações neste dispositivo."
+      },
+      flashcards: {
+        title: "Flashcards",
+        description: "Revise conceitos com cartões de perguntas e respostas."
+      },
+      timer: {
+        title: "Foco e concentração",
+        description: "Organize suas sessões com o temporizador."
+      },
+      summary: {
+        title: "Resumo inteligente",
+        description: "A geração automática de resumos será implementada em uma próxima etapa."
+      },
+      tutor: {
+        title: "Tutor de estudos",
+        description: "O tutor inteligente será conectado a um serviço de IA em uma próxima etapa."
+      },
+      planner: {
+        title: "Organização de estudos",
+        description: "O planejador de estudos será desenvolvido em uma próxima etapa."
+      }
+    };
+
+    function openFeature(key) {
+      const feature = features[key];
+      if (!feature) return;
+
+      $("modalTitle").textContent = feature.title;
+      $("modalDescription").textContent = feature.description;
+      $("featureModal").classList.add("open");
+    }
+
+    document.querySelectorAll("[data-tool]").forEach(button => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.tool;
+
+        if (key === "notes") {
+          $("notesPanel").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        if (key === "flashcards") {
+          $("flashText").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+          return;
+        }
+
+        if (key === "timer") {
+          $("timerPanel").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        openFeature(key);
+      });
+    });
+
+    function closeModal() {
+      $("featureModal").classList.remove("open");
+    }
+
+    $("closeModal").addEventListener("click", closeModal);
+    $("modalOk").addEventListener("click", closeModal);
+
+    $("featureModal").addEventListener("click", event => {
+      if (event.target === $("featureModal")) closeModal();
+    });
+
+    // SAIR
+
+    $("logoutBtn").addEventListener("click", async () => {
+      if (!db) return;
+
+      const { error } = await db.auth.signOut();
+
+      if (error) {
+        alert("Não foi possível sair da conta.");
+        return;
+      }
+
+      window.location.href = "../login.html";
+    });
+
+    renderFlashcard();
+    renderTimer();
+    init();
+  </script>
+</body>
+</html>
+    
