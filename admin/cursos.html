@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070a">
+
+    <title>Gerenciar cursos | Emma Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: #09070a;
+            color: #f8edf5;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #100c11;
+            border-right: 1px solid rgba(255,255,255,.07);
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 42px;
+            padding-left: 10px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: rgba(241,138,197,.14);
+            color: #f18ac5;
+            border-radius: 12px;
+        }
+
+        .brand span:last-child span { color: #f18ac5; }
+
+        .nav-label {
+            color: #756a74;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 10px;
+            margin-bottom: 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            color: #a69ba5;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(241,138,197,.11);
+            color: #f18ac5;
+        }
+
+        .sidebar-bottom {
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,.07);
+            padding-top: 20px;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: #e89abf;
+            text-align: left;
+            padding: 12px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 38px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin: 0 0 7px;
+        }
+
+        .muted {
+            color: #968894;
+            font-size: 12px;
+        }
+
+        .owner-label {
+            color: #f18ac5;
+            background: rgba(241,138,197,.10);
+            border: 1px solid rgba(241,138,197,.18);
+            padding: 9px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card,
+        .panel {
+            background: #130e14;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .stat-card p {
+            color: #968894;
+            font-size: 12px;
+            margin: 0 0 12px;
+        }
+
+        .stat-card strong {
+            font-size: 27px;
+        }
+
+        .panel {
+            margin-bottom: 22px;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header h2 {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #c9b9c7;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            background: #0b080d;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 9px;
+            padding: 13px;
+            color: #fff;
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .field textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #f18ac5;
+        }
+
+        .check-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #c9b9c7;
+            font-size: 12px;
+            grid-column: 1 / -1;
+        }
+
+        .check-field input {
+            accent-color: #f18ac5;
+            width: 16px;
+            height: 16px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .primary-button,
+        .secondary-button,
+        .small-button {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 17px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .primary-button {
+            background: #e98bc1;
+            color: #160b13;
+        }
+
+        .secondary-button {
+            background: #29202b;
+            color: #e9dce8;
+        }
+
+        .small-button {
+            padding: 8px 11px;
+            background: rgba(241,138,197,.12);
+            color: #f18ac5;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: wait;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            color: #827581;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 13px 10px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        td {
+            padding: 15px 10px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            vertical-align: middle;
+        }
+
+        .course-name {
+            font-weight: 700;
+            color: #f4e8f2;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .published {
+            background: rgba(80,190,130,.12);
+            color: #7ed6a4;
+        }
+
+        .draft {
+            background: rgba(255,190,90,.12);
+            color: #efc078;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .delete-button {
+            background: rgba(255,90,110,.10);
+            color: #ff8998;
+        }
+
+        .message {
+            color: #a69ba5;
+            font-size: 12px;
+            padding: 18px 0;
+        }
+
+        .error-message {
+            color: #ff8998;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #968894;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar { width: 190px; }
+            .main { padding: 25px 18px; }
+        }
+
+        @media(max-width: 650px) {
+            .admin-layout { display: block; }
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                border-right: 0;
+                border-bottom: 1px solid rgba(255,255,255,.07);
+            }
+            .brand { margin-bottom: 17px; }
+            .nav-label { display: none; }
+            .sidebar nav {
+                display: flex;
+                gap: 5px;
+                overflow-x: auto;
+            }
+            .nav-link { white-space: nowrap; }
+            .sidebar-bottom { margin-top: 12px; padding-top: 8px; }
+            .main { padding: 23px 15px; }
+            .stats { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .topbar h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">E</span>
+            <span>emma<span>.</span></span>
+        </div>
+
+        <p class="nav-label">ADMINISTRAÇÃO</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">⌂ Visão geral</a>
+            <a href="cursos.html" class="nav-link active">▤ Cursos</a>
+            <a href="aulas.html" class="nav-link">▧ Aulas</a>
+            <a href="usuarios.html" class="nav-link">♙ Usuários</a>
+            <a href="tokens.html" class="nav-link">⌑ Tokens</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" id="logoutButton">
+                ↪ Sair da conta
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Gerenciar cursos</h1>
+                <p class="muted">Cadastre e organize os cursos da Emma Store.</p>
+            </div>
+
+            <span class="owner-label">✦ Área administrativa</span>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total de cursos</p>
+                <strong id="totalCourses">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Publicados</p>
+                <strong id="publishedCourses">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Rascunhos</p>
+                <strong id="draftCourses">—</strong>
+            </div>
+
+        </section>
+
+        <section class="panel" id="formPanel">
+
+            <div class="panel-header">
+                <div>
+                    <h2 id="formTitle">Adicionar novo curso</h2>
+                    <p class="muted">Preencha as informações do curso.</p>
+                </div>
+            </div>
+
+            <form id="courseForm">
+
+                <input type="hidden" id="courseId">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="title">Nome do curso *</label>
+                        <input id="title" type="text" maxlength="150" required placeholder="Ex.: Programação do Zero">
+                    </div>
+
+                    <div class="field">
+                        <label for="category">Categoria *</label>
+                        <input id="category" type="text" maxlength="100" required placeholder="Ex.: Tecnologia">
+                    </div>
+
+                    <div class="field full">
+                        <label for="description">Descrição</label>
+                        <textarea id="description" placeholder="Descreva o conteúdo do curso..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="price">Preço (R$)</label>
+                        <input id="price" type="number" min="0" step="0.01" value="0.00" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cover">URL da imagem de capa</label>
+                        <input id="cover" type="url" placeholder="https://exemplo.com/imagem.jpg">
+                    </div>
+
+                    <div class="field">
+                        <label for="sortOrder">Ordem de exibição</label>
+                        <input id="sortOrder" type="number" min="0" step="1" value="0">
+                    </div>
+
+                    <label class="check-field">
+                        <input id="published" type="checkbox">
+                        Publicar curso na plataforma
+                    </label>
+
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="primary-button" id="saveButton">
+                        Salvar curso
+                    </button>
+
+                    <button type="button" class="secondary-button" id="cancelButton" hidden>
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Cursos cadastrados</h2>
+                    <p class="muted">Dados carregados diretamente do Supabase.</p>
+                </div>
+
+                <button class="secondary-button" id="refreshButton">
+                    ↻ Atualizar
+                </button>
+            </div>
+
+            <div id="loadingMessage" class="message">
+                Carregando cursos...
+            </div>
+
+            <div id="errorMessage" class="message error-message" hidden></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CURSO</th>
+                            <th>CATEGORIA</th>
+                            <th>PREÇO</th>
+                            <th>STATUS</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="coursesTable"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyMessage" class="empty" hidden>
+                Nenhum curso encontrado.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const db = window.supabaseClient;
+
+    const form = document.getElementById("courseForm");
+    const table = document.getElementById("coursesTable");
+    const loading = document.getElementById("loadingMessage");
+    const errorBox = document.getElementById("errorMessage");
+    const empty = document.getElementById("emptyMessage");
+
+    let courses = [];
+
+    function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+    }
+
+    function hideError() {
+        errorBox.hidden = true;
+        errorBox.textContent = "";
+    }
+
+    function money(cents) {
+        return (Number(cents || 0) / 100).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
+
+    function slugify(text) {
+        return text
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+    }
+
+    function resetForm() {
+        form.reset();
+        document.getElementById("courseId").value = "";
+        document.getElementById("price").value = "0.00";
+        document.getElementById("sortOrder").value = "0";
+        document.getElementById("formTitle").textContent = "Adicionar novo curso";
+        document.getElementById("saveButton").textContent = "Salvar curso";
+        document.getElementById("cancelButton").hidden = true;
+    }
+
+    async function checkAccess() {
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "../login.html";
+            return false;
+        }
+
+        const metadata = data.user.app_metadata || {};
+
+        const isOwner =
+            metadata.is_owner === true ||
+            metadata.role === "owner";
+
+        const { data: profile } = await db
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+        const isAdmin = isOwner || profile?.role === "admin";
+
+        if (!isAdmin) {
+            alert("Você não tem permissão para acessar esta página.");
+            window.location.href = "../aluno/dashboard.html";
+            return false;
+        }
+
+        return true;
+    }
+
+    function updateStats() {
+        document.getElementById("totalCourses").textContent = courses.length;
+
+        document.getElementById("publishedCourses").textContent =
+            courses.filter(course => course.published).length;
+
+        document.getElementById("draftCourses").textContent =
+            courses.filter(course => !course.published).length;
+    }
+
+    function renderCourses() {
+        table.innerHTML = "";
+
+        empty.hidden = courses.length !== 0;
+
+        courses.forEach(course => {
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            const name = document.createElement("div");
+            name.className = "course-name";
+            name.textContent = course.title;
+            nameCell.appendChild(name);
+
+            const categoryCell = document.createElement("td");
+            categoryCell.textContent = course.category || "Outros";
+
+            const priceCell = document.createElement("td");
+            priceCell.textContent = money(course.price_cents);
+
+            const statusCell = document.createElement("td");
+            const status = document.createElement("span");
+            status.className = "status " + (course.published ? "published" : "draft");
+            status.textContent = course.published ? "Publicado" : "Rascunho";
+            statusCell.appendChild(status);
+
+            const actionsCell = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "row-actions";
+
+            const editButton = document.createElement("button");
+            editButton.className = "small-button";
+            editButton.textContent = "Editar";
+            editButton.addEventListener("click", () => editCourse(course.id));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "small-button delete-button";
+            deleteButton.textContent = "Excluir";
+            deleteButton.addEventListener("click", () => deleteCourse(course.id));
+
+            actions.append(editButton, deleteButton);
+            actionsCell.appendChild(actions);
+
+            row.append(
+                nameCell,
+                categoryCell,
+                priceCell,
+                statusCell,
+                actionsCell
+            );
+
+            table.appendChild(row);
+        });
+
+        updateStats();
+    }
+
+    async function loadCourses() {
+        loading.hidden = false;
+        loading.textContent = "Carregando cursos...";
+        hideError();
+
+        const { data, error } = await db
+            .from("courses")
+            .select("*")
+            .order("sort_order", { ascending: true })
+            .order("created_at", { ascending: false });
+
+        loading.hidden = true;
+
+        if (error) {
+            showError("Não foi possível carregar os cursos: " + error.message);
+            return;
+        }
+
+        courses = data || [];
+        renderCourses();
+    }
+
+    function editCourse(id) {
+        const course = courses.find(item => item.id === id);
+        if (
