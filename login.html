@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070a">
+
+    <title>Entrar | Emma Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-header {
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .auth-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            color: #a69ba5;
+            font-size: 12px;
+        }
+
+        .back-link:hover {
+            color: #f18ac5;
+        }
+
+        .auth-main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 55px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(190,64,142,.13);
+            filter: blur(110px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .auth-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #191219, #100c11);
+            border: 1px solid rgba(241,138,197,.16);
+            box-shadow: 0 25px 80px rgba(0,0,0,.35);
+        }
+
+        .auth-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(241,138,197,.12);
+            color: #f18ac5;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .auth-card h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+            margin: 10px 0;
+        }
+
+        .auth-description {
+            color: #a69ba5;
+            font-size: 12px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .auth-card .form-group {
+            margin-bottom: 20px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #f18ac5;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 11px;
+            color: #f18ac5;
+            margin-top: -8px;
+            margin-bottom: 23px;
+        }
+
+        .auth-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .auth-submit:disabled {
+            opacity: .65;
+            cursor: wait;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #756a74;
+            font-size: 10px;
+            margin: 25px 0;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: rgba(255,255,255,.09);
+        }
+
+        .auth-register {
+            text-align: center;
+            color: #a69ba5;
+            font-size: 12px;
+        }
+
+        .auth-register a {
+            color: #f18ac5;
+            font-weight: 700;
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding: 20px;
+            color: #756a74;
+            font-size: 10px;
+        }
+
+        @media(max-width: 480px) {
+            .auth-card {
+                padding: 28px 22px;
+            }
+
+            .auth-card h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="auth-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">E</span>
+                <span>emma<span class="logo-highlight">.</span></span>
+            </a>
+
+            <a href="index.html" class="back-link">
+                ← Voltar ao início
+            </a>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-glow"></div>
+
+        <section class="auth-card">
+
+            <div class="auth-icon">✦</div>
+
+            <span class="section-tag">BEM-VINDA DE VOLTA</span>
+
+            <h1>Entre na sua conta.</h1>
+
+            <p class="auth-description">
+                Continue sua jornada de aprendizagem
+                e tenha acesso à sua experiência Emma.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        class="form-control"
+                        placeholder="seuemail@exemplo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="password"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="forgot-password" id="forgotPassword">
+                    Esqueceu sua senha?
+                </a>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Entrar na minha conta ↗
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                AINDA NÃO TEM UMA CONTA?
+            </div>
+
+            <p class="auth-register">
+                Faça parte da Emma.
+                <a href="cadastro.html">Criar conta</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer class="auth-footer">
+        © 2026 Emma Store. Todos os direitos reservados.
+    </footer>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
