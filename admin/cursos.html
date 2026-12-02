@@ -727,6 +727,149 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderCourses();
     }
 
+    
     function editCourse(id) {
         const course = courses.find(item => item.id === id);
-        if (
+        if (!course) return;
+
+        document.getElementById("courseId").value = course.id;
+        document.getElementById("title").value = course.title || "";
+        document.getElementById("category").value = course.category || "Outros";
+        document.getElementById("description").value = course.description || "";
+        document.getElementById("price").value =
+            (Number(course.price_cents || 0) / 100).toFixed(2);
+        document.getElementById("cover").value = course.cover_url || "";
+        document.getElementById("sortOrder").value = course.sort_order || 0;
+        document.getElementById("published").checked = !!course.published;
+
+        document.getElementById("formTitle").textContent = "Editar curso";
+        document.getElementById("saveButton").textContent = "Salvar alterações";
+        document.getElementById("cancelButton").hidden = false;
+
+        document.getElementById("formPanel").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    async function deleteCourse(id) {
+        const course = courses.find(item => item.id === id);
+        if (!course) return;
+
+        const confirmed = confirm(
+            'Deseja realmente excluir o curso "' + course.title + '"?'
+        );
+
+        if (!confirmed) return;
+
+        hideError();
+
+        const { error } = await db
+            .from("courses")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+            showError("Não foi possível excluir o curso: " + error.message);
+            return;
+        }
+
+        alert("Curso excluído.");
+        await loadCourses();
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        hideError();
+
+        const button = document.getElementById("saveButton");
+        button.disabled = true;
+
+        const id = document.getElementById("courseId").value;
+        const title = document.getElementById("title").value.trim();
+        const category = document.getElementById("category").value.trim();
+        const price = Number(document.getElementById("price").value);
+
+        if (!Number.isFinite(price) || price < 0) {
+            showError("Informe um preço válido.");
+            button.disabled = false;
+            return;
+        }
+
+        const payload = {
+            title,
+            slug: slugify(title),
+            category,
+            description: document.getElementById("description").value.trim(),
+            price_cents: Math.round(price * 100),
+            cover_url: document.getElementById("cover").value.trim() || null,
+            sort_order: Math.max(
+                0,
+                Number(document.getElementById("sortOrder").value) || 0
+            ),
+            published: document.getElementById("published").checked,
+            updated_at: new Date().toISOString()
+        };
+
+        try {
+            let result;
+
+            if (id) {
+                result = await db
+                    .from("courses")
+                    .update(payload)
+                    .eq("id", id);
+            } else {
+                result = await db
+                    .from("courses")
+                    .insert(payload);
+            }
+
+            if (result.error) throw result.error;
+
+            alert(id
+                ? "Curso atualizado com sucesso!"
+                : "Curso cadastrado com sucesso!"
+            );
+
+            resetForm();
+            await loadCourses();
+
+        } catch (error) {
+            showError("Erro ao salvar curso: " + error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    document.getElementById("cancelButton").addEventListener("click", resetForm);
+
+    document.getElementById("refreshButton").addEventListener("click", loadCourses);
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+            alert("Não foi possível sair: " + error.message);
+            return;
+        }
+
+        window.location.href = "../login.html";
+    });
+
+    if (!db) {
+        showError("Conexão com o Supabase não encontrada.");
+        loading.hidden = true;
+        return;
+    }
+
+    const allowed = await checkAccess();
+
+    if (!allowed) return;
+
+    await loadCourses();
+
+});
+</script>
+
+</body>
+</html>
