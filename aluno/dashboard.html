@@ -470,7 +470,19 @@
       </a>
 
       <div class="sidebar-bottom">
-        <button class="logout" id="logoutBtn">↪ Sair da conta</button>
+
+        <!-- VISÍVEL SOMENTE PARA ADMINISTRADORES -->
+        <a href="../admin/index.html"
+           class="nav-link"
+           id="adminReturn"
+           style="display:none;">
+          <span class="nav-icon">⚙</span>
+          Painel administrativo
+        </a>
+
+        <button class="logout" id="logoutBtn">
+          ↪ Sair da conta
+        </button>
       </div>
     </aside>
 
@@ -597,6 +609,7 @@
     async function initDashboard() {
       if (!db) {
         $("accountStatus").textContent = "Erro";
+        console.error("Supabase não foi inicializado.");
         return;
       }
 
@@ -609,11 +622,27 @@
 
       const user = data.session.user;
 
-      const { data: profile } = await db
+      // Busca os dados do perfil
+      const { data: profile, error: profileError } = await db
         .from("profiles")
-        .select("full_name")
+        .select("full_name, role")
         .eq("id", user.id)
         .maybeSingle();
+
+      if (profileError) {
+        console.error("Erro ao buscar perfil:", profileError);
+      }
+
+      // Verifica se o usuário é administrador
+      const isAdmin =
+        user.app_metadata?.role === "owner" ||
+        user.app_metadata?.is_owner === true ||
+        profile?.role === "admin";
+
+      // Mostra o botão de retorno ao painel administrativo
+      if (isAdmin) {
+        $("adminReturn").style.display = "flex";
+      }
 
       const name =
         profile?.full_name ||
