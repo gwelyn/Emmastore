@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d"><title>Ativar chave | Emma Store">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#09090d;color:#f8f8fc;font-family:Arial,sans-serif;display:grid;place-items:center;padding:18px}
+.card{width:min(100%,480px);background:#121218;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px}
+.brand{font-size:23px;font-weight:800;margin-bottom:25px}.brand span{color:#ff4fa3}
+h1{font-size:24px;margin:0 0 8px}p{color:#aaaab7;font-size:13px;line-height:1.6}
+label{display:block;font-size:12px;margin:22px 0 8px}input{width:100%;padding:14px;background:#09090d;border:1px solid #39303b;border-radius:9px;color:white;font:inherit}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:9px;background:#ff4fa3;color:white;font-weight:800;font-size:13px;cursor:pointer}
+button:disabled{opacity:.6}.message{margin-top:15px;font-size:13px;color:#ff9acb}.back{display:block;margin-top:18px;color:#ff83bd;text-decoration:none;font-size:12px}
+</style></head><body><main class="card"><div class="brand">emma<span>.</span>store</div><h1>Ativar uma Key ✦</h1><p>Digite a chave recebida para liberar o curso, a categoria ou o catálogo correspondente à sua compra.</p>
+<form id="form"><label for="key">Sua chave de acesso</label><input id="key" autocomplete="off" autocapitalize="characters" placeholder="EMMA-..." required><button id="submit">Ativar chave</button></form><div id="message" class="message" role="status"></div><a class="back" href="dashboard.html">← Voltar à área do aluno</a></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase.js"></script>
+<script>
+document.getElementById("form").addEventListener("submit",async e=>{e.preventDefault();const btn=document.getElementById("submit"),msg=document.getElementById("message"),db=window.supabaseClient;msg.textContent="";btn.disabled=true;try{
+if(!db)throw Error("Não foi possível conectar ao sistema.");
+const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){location.href="../login.html";return}
+const key=document.getElementById("key").value.trim().toUpperCase();if(!/^EMMA-[A-F0-9]{48}$/.test(key))throw Error("Formato de chave inválido.");
+const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key));const hash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const {data,error}=await db.rpc("activate_course_token",{p_token_hash:hash});if(error)throw error;
+msg.textContent="Chave ativada! Seus cursos foram liberados. Redirecionando…";setTimeout(()=>location.href="cursos.html",1200);
+}catch(err){msg.textContent=err.message||"Não foi possível ativar a chave."}finally{btn.disabled=false}});
+</script></body></html>
