@@ -415,7 +415,8 @@
 
       <div class="menu-label">PLATAFORMA</div>
 
-      <a href="../alunos/dashboard.html" class="nav-link">
+      <!-- CAMINHO CORRIGIDO: aluno, no singular -->
+      <a href="../aluno/dashboard.html" class="nav-link">
         <span class="nav-icon">🎓</span> Área do aluno
       </a>
 
@@ -523,7 +524,8 @@
               </div>
             </a>
 
-            <a href="../alunos/dashboard.html" class="shortcut">
+            <!-- CAMINHO CORRIGIDO TAMBÉM AQUI -->
+            <a href="../aluno/dashboard.html" class="shortcut">
               <div class="shortcut-icon">🎓</div>
               <div>
                 <strong>Visualizar área do aluno</strong>
@@ -608,6 +610,10 @@
         .eq("id", user.id)
         .maybeSingle();
 
+      if (profileError) {
+        console.error("Erro ao consultar perfil:", profileError);
+      }
+
       const isAdmin = profile?.role === "admin";
 
       if (!isOwner && !isAdmin) {
@@ -662,6 +668,7 @@
       results.forEach((value, index) => {
         $(ids[index]).textContent =
           value === null ? "—" : value.toLocaleString("pt-BR");
+
         $(ids[index]).classList.remove("loading");
       });
     }
