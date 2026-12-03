@@ -11,14 +11,141 @@ main{flex:1;min-width:0;padding:30px}.top{display:flex;justify-content:space-bet
 </style></head><body><div class="layout"><aside><div class="brand">emma<span>.</span>store</div><nav><a href="dashboard.html">Início</a><a class="active" href="cursos.html">Meus cursos</a><a href="ativar.html">Ativar Key</a></nav><button id="logout" style="margin-top:22px;background:none;border:0;color:#ff8585;padding:12px;cursor:pointer">Sair da conta</button></aside>
 <main><div class="top"><div><h1>Meus cursos ✦</h1><p>Conteúdos liberados na sua conta.</p></div><div class="actions"><a class="btn" href="ativar.html">＋ Ativar Key</a></div></div><div id="message" class="message">Carregando seus acessos…</div><section class="grid" id="grid"></section></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase.js"></script><script>
-(async()=>{const db=window.supabaseClient,$=id=>document.getElementById(id);if(!db){$("message").textContent="Falha na conexão.";return}
-const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){location.href="../login.html";return}
-const {data:access,error}=await db.from("course_access").select("course_id,expires_at,status,courses(id,title,description,category,cover_url)").eq("user_id",user.id).eq("status","active");
-if(error){$("message").textContent="Erro ao carregar acessos: "+error.message;return}
-const now=Date.now(),map=new Map();(access||[]).forEach(a=>{if(a.expires_at&&new Date(a.expires_at).getTime()<=now)return;if(a.courses)map.set(a.course_id,a.courses)});
-const list=[...map.values()];$("message").textContent=list.length?list.length+" curso(s) com acesso ativo.":"Você ainda não possui cursos liberados. Ative uma Key para começar.";
-$("grid").replaceChildren();if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="Se você já comprou, use o botão Ativar Key para inserir sua chave."; $("grid").append(e)}
-list.forEach(c=>{const card=document.createElement("article");card.className="card";const cover=document.createElement("div");cover.className="cover";if(c.cover_url){const img=document.createElement("img");img.src=c.cover_url;img.alt="Capa de "+c.title;cover.append(img)}else cover.textContent="✦";const body=document.createElement("div");body.className="body";const tag=document.createElement("span");tag.className="tag";tag.textContent=c.category||"Curso";const title=document.createElement("h2");title.textContent=c.title;const desc=document.createElement("p");desc.textContent=c.description||"Continue seu aprendizado.";const link=document.createElement("a");link.className="btn";link.href="aula.html?course="+encodeURIComponent(c.id);link.textContent="Acessar curso →";body.append(tag,title,desc,link);card.append(cover,body);$("grid").append(card)});
-$("logout").onclick=async()=>{await db.auth.signOut();location.href="../login.html"};
+(() => {
+  const $ = id => document.getElementById(id);
+  const message = $("message");
+  const showError = (title, detail) => {
+    message.textContent = title + (detail ? " — " + detail : "");
+    message.style.color = "#ff8585";
+    console.error("[Emma Store cursos]", title, detail || "");
+  };
+
+  window.addEventListener("error", event => {
+    showError("Erro no JavaScript", event.message || "Erro desconhecido");
+  });
+
+  window.addEventListener("unhandledrejection", event => {
+    const reason = event.reason;
+    showError(
+      "Falha em uma operação da página",
+      reason?.message || String(reason || "Erro desconhecido")
+    );
+  });
+
+  async function init() {
+    try {
+      const db = window.supabaseClient;
+      if (!db) {
+        showError(
+          "Supabase não foi inicializado.",
+          "Confira se a biblioteca do Supabase e ../js/supabase.js carregaram."
+        );
+        return;
+      }
+
+      message.textContent = "Verificando sua sessão…";
+      const { data, error: authError } = await db.auth.getUser();
+
+      if (authError) {
+        showError("Não foi possível verificar sua sessão.", authError.message);
+        return;
+      }
+
+      const user = data?.user;
+      if (!user) {
+        location.href = "../login.html";
+        return;
+      }
+
+      message.textContent = "Consultando seus cursos…";
+      const { data: access, error } = await db
+        .from("course_access")
+        .select("course_id,expires_at,status,courses(id,title,description,category,cover_url)")
+        .eq("user_id", user.id)
+        .eq("status", "active");
+
+      if (error) {
+        showError("Erro ao consultar seus acessos no banco.", error.message);
+        return;
+      }
+
+      const now = Date.now();
+      const map = new Map();
+
+      (access || []).forEach(item => {
+        if (item.expires_at && new Date(item.expires_at).getTime() <= now) return;
+        if (item.courses) map.set(item.course_id, item.courses);
+      });
+
+      const courses = [...map.values()];
+      message.style.color = "#ff9acb";
+      message.textContent = courses.length
+        ? courses.length + " curso(s) com acesso ativo."
+        : "Você ainda não possui cursos liberados. Ative uma Key para começar.";
+
+      const grid = $("grid");
+      grid.replaceChildren();
+
+      if (!courses.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Se você já comprou, use o botão Ativar Key para inserir sua chave.";
+        grid.append(empty);
+      }
+
+      courses.forEach(course => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const cover = document.createElement("div");
+        cover.className = "cover";
+
+        if (course.cover_url) {
+          const img = document.createElement("img");
+          img.src = course.cover_url;
+          img.alt = "Capa de " + (course.title || "curso");
+          cover.append(img);
+        } else {
+          cover.textContent = "✦";
+        }
+
+        const body = document.createElement("div");
+        body.className = "body";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = course.category || "Curso";
+
+        const title = document.createElement("h2");
+        title.textContent = course.title || "Curso sem título";
+
+        const description = document.createElement("p");
+        description.textContent = course.description || "Continue seu aprendizado.";
+
+        const link = document.createElement("a");
+        link.className = "btn";
+        link.href = "aula.html?course=" + encodeURIComponent(course.id);
+        link.textContent = "Acessar curso →";
+
+        body.append(tag, title, description, link);
+        card.append(cover, body);
+        grid.append(card);
+      });
+
+      $("logout").onclick = async () => {
+        try {
+          const { error } = await db.auth.signOut();
+          if (error) throw error;
+          location.href = "../login.html";
+        } catch (error) {
+          showError("Não foi possível sair da conta.", error.message);
+        }
+      };
+    } catch (error) {
+      showError("A página encontrou um erro inesperado.", error?.message || String(error));
+    }
+  }
+
+  init();
 })();
 </script></body></html>
