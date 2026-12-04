@@ -1,19 +1,86 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d"><title>Meus cursos | Emma Store">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Meus cursos | Emma Store</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09090d;color:#f8f8fc;font-family:Arial,sans-serif}.layout{display:flex;min-height:100vh}
-aside{width:230px;background:#101016;border-right:1px solid #29202b;padding:24px 16px;flex-shrink:0}.brand{font-size:23px;font-weight:800;margin:8px 10px 35px}.brand span{color:#ff4fa3}
-nav a{display:block;color:#aaaab7;text-decoration:none;padding:12px;border-radius:9px;font-size:13px}nav a.active,nav a:hover{background:#281b29;color:#ff83bd}
-main{flex:1;min-width:0;padding:30px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:28px}h1{font-size:27px;margin:0 0 8px}p{color:#aaaab7;font-size:12px;line-height:1.6}
-.actions{display:flex;gap:10px;flex-wrap:wrap}a.btn{display:inline-block;text-decoration:none;background:#ff4fa3;color:white;padding:11px 15px;border-radius:9px;font-size:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.card{background:#121218;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}.cover{height:130px;background:linear-gradient(135deg,#30152a,#17121d);display:grid;place-items:center;color:#ff83bd;font-size:40px}.cover img{width:100%;height:100%;object-fit:cover}.body{padding:16px}.tag{color:#ff83bd;font-size:10px}.body h2{font-size:15px;margin:8px 0}.body p{min-height:36px}.empty{padding:35px;text-align:center;border:1px dashed #45404a;border-radius:14px;color:#aaaab7;grid-column:1/-1}.message{margin-top:18px;color:#ff9acb;font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.layout{display:block}aside{width:100%;padding:12px}nav{display:flex;overflow:auto}nav a{white-space:nowrap}main{padding:18px 12px}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="layout"><aside><div class="brand">emma<span>.</span>store</div><nav><a href="dashboard.html">Início</a><a class="active" href="cursos.html">Meus cursos</a><a href="ativar.html">Ativar Key</a></nav><button id="logout" style="margin-top:22px;background:none;border:0;color:#ff8585;padding:12px;cursor:pointer">Sair da conta</button></aside>
-<main><div class="top"><div><h1>Meus cursos ✦</h1><p>Conteúdos liberados na sua conta.</p></div><div class="actions"><a class="btn" href="ativar.html">＋ Ativar Key</a></div></div><div id="message" class="message">Carregando seus acessos…</div><section class="grid" id="grid"></section></main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase.js"></script><script>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:#f8f8fc;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:230px;background:#101016;border-right:1px solid #29202b;padding:24px 16px;flex-shrink:0}
+.brand{font-size:23px;font-weight:800;margin:8px 10px 35px}
+.brand span{color:#ff4fa3}
+nav a{display:block;color:#aaaab7;text-decoration:none;padding:12px;border-radius:9px;font-size:13px}
+nav a.active,nav a:hover{background:#281b29;color:#ff83bd}
+main{flex:1;min-width:0;padding:30px}
+.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:28px}
+h1{font-size:27px;margin:0 0 8px}
+p{color:#aaaab7;font-size:12px;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+a.btn{display:inline-block;text-decoration:none;background:#ff4fa3;color:white;padding:11px 15px;border-radius:9px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{background:#121218;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
+.cover{height:130px;background:linear-gradient(135deg,#30152a,#17121d);display:grid;place-items:center;color:#ff83bd;font-size:40px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.body{padding:16px}
+.tag{color:#ff83bd;font-size:10px}
+.body h2{font-size:15px;margin:8px 0}
+.body p{min-height:36px}
+.empty{padding:35px;text-align:center;border:1px dashed #45404a;border-radius:14px;color:#aaaab7;grid-column:1/-1}
+.message{margin-top:18px;color:#ff9acb;font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+.layout{display:block}
+aside{width:100%;padding:12px}
+nav{display:flex;overflow:auto}
+nav a{white-space:nowrap}
+main{padding:18px 12px}
+.grid{grid-template-columns:1fr}
+.top{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<aside>
+<div class="brand">emma<span>.</span>store</div>
+<nav>
+<a href="dashboard.html">Início</a>
+<a class="active" href="cursos.html">Meus cursos</a>
+<a href="ativar.html">Ativar Key</a>
+</nav>
+<button id="logout" style="margin-top:22px;background:none;border:0;color:#ff8585;padding:12px;cursor:pointer">Sair da conta</button>
+</aside>
+
+<main>
+<div class="top">
+<div>
+<h1>Meus cursos ✦</h1>
+<p>Conteúdos liberados na sua conta.</p>
+</div>
+<div class="actions">
+<a class="btn" href="ativar.html">＋ Ativar Key</a>
+</div>
+</div>
+
+<div id="message" class="message">Carregando seus acessos…</div>
+<section class="grid" id="grid"></section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+
+<script>
 (() => {
   const $ = id => document.getElementById(id);
   const message = $("message");
+
   const showError = (title, detail) => {
     message.textContent = title + (detail ? " — " + detail : "");
     message.style.color = "#ff8585";
@@ -35,6 +102,7 @@ main{flex:1;min-width:0;padding:30px}.top{display:flex;justify-content:space-bet
   async function init() {
     try {
       const db = window.supabaseClient;
+
       if (!db) {
         showError(
           "Supabase não foi inicializado.",
@@ -44,20 +112,19 @@ main{flex:1;min-width:0;padding:30px}.top{display:flex;justify-content:space-bet
       }
 
       message.textContent = "Verificando sua sessão…";
-      const { data, error: authError } = await db.auth.getUser();
 
-      if (authError) {
-        showError("Não foi possível verificar sua sessão.", authError.message);
-        return;
-      }
+      // Mesma verificação de sessão usada no dashboard
+      const { data, error: authError } = await db.auth.getSession();
 
-      const user = data?.user;
-      if (!user) {
+      if (authError || !data.session) {
         location.href = "../login.html";
         return;
       }
 
+      const user = data.session.user;
+
       message.textContent = "Consultando seus cursos…";
+
       const { data: access, error } = await db
         .from("course_access")
         .select("course_id,expires_at,status,courses(id,title,description,category,cover_url)")
@@ -78,6 +145,7 @@ main{flex:1;min-width:0;padding:30px}.top{display:flex;justify-content:space-bet
       });
 
       const courses = [...map.values()];
+
       message.style.color = "#ff9acb";
       message.textContent = courses.length
         ? courses.length + " curso(s) com acesso ativo."
@@ -135,17 +203,25 @@ main{flex:1;min-width:0;padding:30px}.top{display:flex;justify-content:space-bet
       $("logout").onclick = async () => {
         try {
           const { error } = await db.auth.signOut();
+
           if (error) throw error;
+
           location.href = "../login.html";
         } catch (error) {
           showError("Não foi possível sair da conta.", error.message);
         }
       };
+
     } catch (error) {
-      showError("A página encontrou um erro inesperado.", error?.message || String(error));
+      showError(
+        "A página encontrou um erro inesperado.",
+        error?.message || String(error)
+      );
     }
   }
 
   init();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
